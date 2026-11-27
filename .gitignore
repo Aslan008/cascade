@@ -39,3 +39,16 @@ reports/
 *.code-workspace
 .DS_Store
 Thumbs.db
+
+# Local launchers & root scratch scripts
+*.bat
+/_*
+/bench_*.py
+/test_*.py
+/calib.json
+/gate_registry.json
+/gate_report.md
+/download_model.py
+/get_size.py
+/measure_sparsity.py
+/gguf_mtp_graft_ref.py
