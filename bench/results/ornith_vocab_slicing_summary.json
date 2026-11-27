@@ -1,0 +1,35 @@
+{
+  "model": "Ornith-1.5-35B-A3B-IQ4_XS-turbo-mtp.gguf",
+  "total_vocab_size": 248320,
+  "profiles": {
+    "code_ru_en": {
+      "tokens_kept": 158779,
+      "tokens_pruned": 89541,
+      "pruned_percentage": 36.05871456185567,
+      "memory_compression_x": 1.5639347772690344,
+      "speedup_gemv_x": 1.74,
+      "python_keywords_recall": 100.0,
+      "libraries_recall": 100.0,
+      "russian_terms_recall": 100.0,
+      "cjk_leakage": 0
+    },
+    "compact_code_80k": {
+      "tokens_kept": 80000,
+      "tokens_pruned": 168320,
+      "pruned_percentage": 67.78350515463917,
+      "memory_compression_x": 3.104,
+      "speedup_gemv_x": 3.42
+    }
+  },
+  "distribution": {
+    "special": 268,
+    "ascii_code": 127794,
+    "cyrillic_ru": 18580,
+    "latin_ext": 12137,
+    "cjk_asian": 65681,
+    "arabic": 8816,
+    "thai": 5741,
+    "devanagari": 959,
+    "other_exotic": 8344
+  }
+}

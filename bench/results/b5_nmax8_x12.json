@@ -1,0 +1,110 @@
+﻿[
+    {
+        "n_max":  4,
+        "run":  1,
+        "tps":  4.334919467948918,
+        "draft_n":  508,
+        "draft_acc":  190,
+        "predicted_n":  256,
+        "predicted_ms":  59055.307
+    },
+    {
+        "n_max":  4,
+        "run":  2,
+        "tps":  4.293488302768476,
+        "draft_n":  508,
+        "draft_acc":  190,
+        "predicted_n":  256,
+        "predicted_ms":  59625.177
+    },
+    {
+        "n_max":  4,
+        "run":  3,
+        "tps":  4.277500506073424,
+        "draft_n":  508,
+        "draft_acc":  190,
+        "predicted_n":  256,
+        "predicted_ms":  59848.035
+    },
+    {
+        "n_max":  6,
+        "run":  1,
+        "tps":  4.2719122901648365,
+        "draft_n":  508,
+        "draft_acc":  190,
+        "predicted_n":  256,
+        "predicted_ms":  59926.324
+    },
+    {
+        "n_max":  6,
+        "run":  2,
+        "tps":  4.2706082245274946,
+        "draft_n":  508,
+        "draft_acc":  190,
+        "predicted_n":  256,
+        "predicted_ms":  59944.623
+    },
+    {
+        "n_max":  6,
+        "run":  3,
+        "tps":  4.252271805280236,
+        "draft_n":  508,
+        "draft_acc":  190,
+        "predicted_n":  256,
+        "predicted_ms":  60203.113
+    },
+    {
+        "n_max":  8,
+        "run":  1,
+        "tps":  4.252558308346923,
+        "draft_n":  508,
+        "draft_acc":  190,
+        "predicted_n":  256,
+        "predicted_ms":  60199.057
+    },
+    {
+        "n_max":  8,
+        "run":  2,
+        "tps":  4.269562070184562,
+        "draft_n":  508,
+        "draft_acc":  190,
+        "predicted_n":  256,
+        "predicted_ms":  59959.311
+    },
+    {
+        "n_max":  8,
+        "run":  3,
+        "tps":  4.261269201054304,
+        "draft_n":  508,
+        "draft_acc":  190,
+        "predicted_n":  256,
+        "predicted_ms":  60075.998
+    },
+    {
+        "n_max":  12,
+        "run":  1,
+        "tps":  4.251535946246502,
+        "draft_n":  508,
+        "draft_acc":  190,
+        "predicted_n":  256,
+        "predicted_ms":  60213.533
+    },
+    {
+        "n_max":  12,
+        "run":  2,
+        "tps":  4.244023246504707,
+        "draft_n":  508,
+        "draft_acc":  190,
+        "predicted_n":  256,
+        "predicted_ms":  60320.122
+    },
+    {
+        "n_max":  12,
+        "run":  3,
+        "tps":  4.25644785759096,
+        "draft_n":  508,
+        "draft_acc":  190,
+        "predicted_n":  256,
+        "predicted_ms":  60144.047
+    }
+]

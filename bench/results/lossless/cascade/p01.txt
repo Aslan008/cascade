@@ -1,0 +1,30 @@
+
+
+<think>
+The user is asking me to write an LRU (Least Recently Used) cache class in Python with tests and detailed comments. They're writing in Russian, so I should respond in Russian.
+
+Let me think about what a good LRU cache implementation looks like:
+
+1. **LRU Cache basics**: LRU stands for "Least Recently Used". When the cache reaches its capacity, the least recently used item is evicted to make room for new items.
+
+2. **Implementation approach**: The most efficient way to implement an LRU cache is using a combination of:
+   - A hash map (dictionary) for O(1) lookups
+   - A doubly linked list for maintaining order (O(1) insertion/removal)
+
+This gives us O(1) time complexity for both `get` and `put` operations.
+
+Let me write a comprehensive implementation:
+
+```python
+class Node:
+    """Узел связного списка для хранения ключа и значения."""
+    def __init__(self, key=None, value=None):
+        self.key = key
+        self.value = value
+        self.prev = None
+        self.next = None
+
+
+class LRUCache:
+    """
+    LRU

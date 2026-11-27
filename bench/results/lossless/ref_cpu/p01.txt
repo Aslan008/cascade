@@ -1,0 +1,31 @@
+
+
+<think>
+The user is asking me to write an LRU (Least Recently Used) cache class in Python with tests and detailed comments. They're writing in Russian, so I should respond in Russian.
+
+Let me think about what a good LRU cache implementation looks like:
+
+1. **LRU Cache basics**: 
+   - When capacity is reached, evict the least recently used item
+   - Accessing an item marks it as recently used
+   - Need O(1) operations for get and put
+
+2. **Implementation approach**:
+   - Use an OrderedDict or a combination of a dict + doubly linked list
+   - OrderedDict is the simplest approach in Python
+   - For a more educational approach, I could implement a doubly linked list with a hash map
+
+Let me write a comprehensive implementation. I'll provide:
+1. A basic implementation using OrderedDict (clean, Pythonic)
+2. Maybe an advanced implementation using doubly linked list (for understanding the algorithm)
+3. Tests using pytest or unittest
+
+Let me write detailed comments in Russian.
+
+I'll structure this well:
+- Basic implementation with OrderedDict
+- Advanced implementation with linked list (O(1) guaranteed)
+- Tests
+
+Let me write the code.
+

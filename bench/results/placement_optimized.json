@@ -1,0 +1,199 @@
+{
+  "generated": "2026-11-05T18:18:37",
+  "model": "D:\\LLM Models\\Qwen3.8-27B-Q3_K_S.gguf",
+  "result": {
+    "best": {
+      "blocks": 40,
+      "threads": 12,
+      "nmax": 2,
+      "vram_mib": 7943,
+      "tps": 9.58,
+      "ms_per_pass": 287.1,
+      "tokens_per_pass": 2.75,
+      "acceptance": 0.933
+    },
+    "threads": 12,
+    "nmax": 2,
+    "tps_mean": 9.66,
+    "tps_spread_pct": 3.7,
+    "stable": false,
+    "all": [
+      {
+        "blocks": 40,
+        "threads": 12,
+        "nmax": 2,
+        "vram_mib": 7943,
+        "tps": 9.58,
+        "ms_per_pass": 287.1,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 40,
+        "threads": 16,
+        "nmax": 2,
+        "vram_mib": 7943,
+        "tps": 8.35,
+        "ms_per_pass": 329.3,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 40,
+        "threads": 20,
+        "nmax": 2,
+        "vram_mib": 7943,
+        "tps": 9.04,
+        "ms_per_pass": 304.1,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 25,
+        "threads": 12,
+        "nmax": 2,
+        "vram_mib": 7943,
+        "tps": 4.53,
+        "ms_per_pass": 606.5,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 28,
+        "threads": 12,
+        "nmax": 2,
+        "vram_mib": 7939,
+        "tps": 6.69,
+        "ms_per_pass": 411.3,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 31,
+        "threads": 12,
+        "nmax": 2,
+        "vram_mib": 7939,
+        "tps": 7.06,
+        "ms_per_pass": 389.5,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 34,
+        "threads": 12,
+        "nmax": 2,
+        "vram_mib": 7929,
+        "tps": 7.46,
+        "ms_per_pass": 368.5,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 37,
+        "threads": 12,
+        "nmax": 2,
+        "vram_mib": 7943,
+        "tps": 8.11,
+        "ms_per_pass": 338.9,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 40,
+        "threads": 12,
+        "nmax": 2,
+        "vram_mib": 7943,
+        "tps": 9.58,
+        "ms_per_pass": 287.1,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 43,
+        "threads": 12,
+        "nmax": 2,
+        "vram_mib": 7797,
+        "tps": 9.18,
+        "ms_per_pass": 299.5,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 38,
+        "threads": 12,
+        "nmax": 2,
+        "vram_mib": 7941,
+        "tps": 8.13,
+        "ms_per_pass": 338.2,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 42,
+        "threads": 12,
+        "nmax": 2,
+        "vram_mib": 7907,
+        "tps": 9.37,
+        "ms_per_pass": 293.4,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 40,
+        "threads": 12,
+        "nmax": 2,
+        "vram_mib": 7943,
+        "tps": 9.58,
+        "ms_per_pass": 287.1,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 40,
+        "threads": 16,
+        "nmax": 2,
+        "vram_mib": 7943,
+        "tps": 8.35,
+        "ms_per_pass": 329.3,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 40,
+        "threads": 20,
+        "nmax": 2,
+        "vram_mib": 7943,
+        "tps": 9.04,
+        "ms_per_pass": 304.1,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 40,
+        "threads": 12,
+        "nmax": 2,
+        "vram_mib": 7943,
+        "tps": 9.52,
+        "ms_per_pass": 289.0,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      },
+      {
+        "blocks": 40,
+        "threads": 12,
+        "nmax": 2,
+        "vram_mib": 7943,
+        "tps": 9.88,
+        "ms_per_pass": 278.4,
+        "tokens_per_pass": 2.75,
+        "acceptance": 0.933
+      }
+    ]
+  },
+  "command": {
+    "ot": "blk\\.([0-9]|1[0-9]|2[0-9]|3[0-9]|40)\\.ffn_(up|gate|down)=CPU",
+    "threads": 12,
+    "nmax": 2,
+    "spec_type": "draft-mtp"
+  }
+}

@@ -1,0 +1,29 @@
+﻿[
+    {
+        "tag":  "light_n17",
+        "run":  1,
+        "tps":  10.09872290603375,
+        "draft_n":  212,
+        "draft_n_accepted":  149,
+        "predicted_n":  256,
+        "predicted_ms":  25349.74
+    },
+    {
+        "tag":  "light_n17",
+        "run":  2,
+        "tps":  9.99607458836575,
+        "draft_n":  214,
+        "draft_n_accepted":  148,
+        "predicted_n":  256,
+        "predicted_ms":  25610.053
+    },
+    {
+        "tag":  "light_n17",
+        "run":  3,
+        "tps":  10.156093201673867,
+        "draft_n":  214,
+        "draft_n_accepted":  148,
+        "predicted_n":  256,
+        "predicted_ms":  25206.543
+    }
+]

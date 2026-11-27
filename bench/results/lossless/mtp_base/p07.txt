@@ -1,0 +1,22 @@
+
+
+<think>
+Here's a thinking process:
+
+1.  **Understand User Request:**
+   - **Task:** Write a regular expression for validating an IPv4 address.
+   - **Requirement:** Explain each part of the regex.
+   - **Language:** Russian.
+
+2.  **Identify Key IPv4 Address Rules:**
+   - An IPv4 address consists of 4 octets separated by dots.
+   - Each octet is a number from 0 to 255.
+   - No leading zeros allowed (except for the number 0 itself). This is a common strict validation rule, though sometimes relaxed. I'll aim for a strict, standard-compliant regex.
+   - Format: `A.B.C.D` where A, B, C, D are valid octets.
+
+3.  **Develop the Regex for a Single Octet (0-255):**
+   - Need to match:
+     - `0` to `9` (single digit)
+     - `10` to `99` (two digits)
+     - `100` to `199` (three digits starting with 1)
+     - `200`

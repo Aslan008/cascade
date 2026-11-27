@@ -1,0 +1,42 @@
+{
+  "probe_4": {
+    "n_probe": 4,
+    "recall_pct": 30.0,
+    "avg_candidates": 3857.26,
+    "pruned_pct": 98.44665753865979,
+    "filter_latency_ms": 0.29898399967350997,
+    "two_stage_latency_ms": 7.63304199965205,
+    "base_latency_ms": 32.21476399994572,
+    "speedup": 4.22043583690673
+  },
+  "probe_8": {
+    "n_probe": 8,
+    "recall_pct": 44.0,
+    "avg_candidates": 7731.68,
+    "pruned_pct": 96.88640463917525,
+    "filter_latency_ms": 0.3090000001247972,
+    "two_stage_latency_ms": 14.42516400013119,
+    "base_latency_ms": 32.98373999983596,
+    "speedup": 2.286541768227799
+  },
+  "probe_12": {
+    "n_probe": 12,
+    "recall_pct": 54.0,
+    "avg_candidates": 11597.52,
+    "pruned_pct": 95.3296069587629,
+    "filter_latency_ms": 0.31548999999358784,
+    "two_stage_latency_ms": 21.067686000460526,
+    "base_latency_ms": 33.16680399962934,
+    "speedup": 1.5742974334677444
+  },
+  "probe_16": {
+    "n_probe": 16,
+    "recall_pct": 54.0,
+    "avg_candidates": 15474.48,
+    "pruned_pct": 93.768331185567,
+    "filter_latency_ms": 0.3129260000423528,
+    "two_stage_latency_ms": 27.790549999990617,
+    "base_latency_ms": 33.165529999823775,
+    "speedup": 1.193410349915168
+  }
+}

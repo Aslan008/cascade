@@ -1,0 +1,28 @@
+{
+  "n_predict": 256,
+  "prompts": 10,
+  "ref_cpu_vs_cascade": {
+    "identical": 5,
+    "total": 10,
+    "mismatched_prompts": [
+      1,
+      3,
+      5,
+      9,
+      10
+    ]
+  },
+  "ref_cpu_vs_spec": {
+    "identical": 3,
+    "total": 10,
+    "mismatched_prompts": [
+      1,
+      3,
+      5,
+      7,
+      8,
+      9,
+      10
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+
+
+<think>
+Here's a thinking process that leads to the explanation of the difference between a process and a thread in an operating system:
+
+1.  **Understand the User's Request:**
+    *   **Topic:** Operating Systems (OS).
+    *   **Core Question:** Explain the difference between a "process" (процесс) and a "thread" (поток).
+    *   **Language:** Russian.
+
+2.  **Initial Knowledge Retrieval & Structuring:**
+    *   *What is a process?* It's an instance of a running program. It has its own memory space, resources, and context. It's heavy.
+    *   *What is a thread?* It's a sequence of programmed instructions within a process. It shares the process's memory and resources but has its own execution context (stack, registers). It's light.
+    *   *Key Differences:* Memory isolation, overhead (creation/switching), communication, stability/crash impact.
+    *   *Analogy:* A company (process) vs. employees (threads). Or a house (process) vs. rooms (threads).
+
+3.  **Drafting the Explanation (Iterative Process):**
+
+    *  

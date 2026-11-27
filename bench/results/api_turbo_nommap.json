@@ -1,0 +1,29 @@
+﻿[
+    {
+        "tag":  "turbo_nommap",
+        "run":  1,
+        "tps":  12.098672614928645,
+        "draft_n":  198,
+        "draft_n_accepted":  155,
+        "predicted_n":  256,
+        "predicted_ms":  21159.346
+    },
+    {
+        "tag":  "turbo_nommap",
+        "run":  2,
+        "tps":  11.60148535267156,
+        "draft_n":  198,
+        "draft_n_accepted":  155,
+        "predicted_n":  256,
+        "predicted_ms":  22066.14
+    },
+    {
+        "tag":  "turbo_nommap",
+        "run":  3,
+        "tps":  12.133996481520208,
+        "draft_n":  198,
+        "draft_n_accepted":  155,
+        "predicted_n":  256,
+        "predicted_ms":  21097.748
+    }
+]

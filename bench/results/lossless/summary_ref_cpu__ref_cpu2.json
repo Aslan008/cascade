@@ -1,0 +1,9 @@
+{
+  "n_predict": 256,
+  "prompts": 3,
+  "ref_cpu_vs_ref_cpu2": {
+    "identical": 3,
+    "total": 3,
+    "mismatched_prompts": []
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "generated": "2026-11-05T13:15:36",
+  "host": "DESKTOP-AFUJM5G",
+  "params": {
+    "threads": "1,6,12,16,20",
+    "reps": 3,
+    "mb": 1536
+  },
+  "header": [
+    "microbench_unpack  K=5120  target_MB=1536  reps=3  split=stealing  logical=20 (P=12 E=8, cores=14)",
+    "сборка: AVX2 без VNNI (путь maddubs+madd — консервативная оценка)"
+  ],
+  "rows": [
+    {
+      "kernel": "stream",
+      "threads": 1,
+      "bytes": 1610588160,
+      "gmac": 201323520,
+      "ms": 67.008,
+      "gbs": 24.04,
+      "gmacs": 3.0,
+      "mac_per_byte": 0.12
+    },
+    {
+      "kernel": "stream",
+      "threads": 6,
+      "bytes": 1610588160,
+      "gmac": 201323520,
+      "ms": 27.413,
+      "gbs": 58.75,
+      "gmacs": 7.34,
+      "mac_per_byte": 0.12
+    },
+    {
+      "kernel": "stream",
+      "threads": 12,
+      "bytes": 1610588160,
+      "gmac": 201323520,
+      "ms": 26.085,
+      "gbs": 61.74,
+      "gmacs": 7.72,
+      "mac_per_byte": 0.12
+    },
+    {
+      "kernel": "stream",
+      "threads": 16,
+      "bytes": 1610588160,
+      "gmac": 201323520,
+      "ms": 26.072,
+      "gbs": 61.77,
+      "gmacs": 7.72,
+      "mac_per_byte": 0.12
+    },
+    {
+      "kernel": "stream",
+      "threads": 20,
+      "bytes": 1610588160,
+      "gmac": 201323520,
+      "ms": 26.234,
+      "gbs": 61.39,
+      "gmacs": 7.67,
+      "mac_per_byte": 0.12
+    },
+    {
+      "kernel": "q8",
+      "threads": 1,
+      "bytes": 1610608640,
+      "gmac": 1610608640,
+      "ms": 73.997,
+      "gbs": 21.77,
+      "gmacs": 21.77,
+      "mac_per_byte": 1.0
+    },
+    {
+      "kernel": "q8",
+      "threads": 6,
+      "bytes": 1610608640,
+      "gmac": 1610608640,
+      "ms": 26.887,
+      "gbs": 59.9,
+      "gmacs": 59.9,
+      "mac_per_byte": 1.0
+    },
+    {
+      "kernel": "q8",
+      "threads": 12,
+      "bytes": 1610608640,
+      "gmac": 1610608640,
+      "ms": 25.459,
+      "gbs": 63.26,
+      "gmacs": 63.26,
+      "mac_per_byte": 1.0
+    },
+    {
+      "kernel": "q8",
+      "threads": 16,
+      "bytes": 1610608640,
+      "gmac": 1610608640,
+      "ms": 25.551,
+      "gbs": 63.03,
+      "gmacs": 63.03,
+      "mac_per_byte": 1.0
+    },
+    {
+      "kernel": "q8",
+      "threads": 20,
+      "bytes": 1610608640,
+      "gmac": 1610608640,
+      "ms": 26.842,
+      "gbs": 60.0,
+      "gmacs": 60.0,
+      "mac_per_byte": 1.0
+    },
+    {
+      "kernel": "int4",
+      "threads": 1,
+      "bytes": 1610611200,
+      "gmac": 3221222400,
+      "ms": 88.002,
+      "gbs": 18.3,
+      "gmacs": 36.6,
+      "mac_per_byte": 2.0
+    },
+    {
+      "kernel": "int4",
+      "threads": 6,
+      "bytes": 1610611200,
+      "gmac": 3221222400,
+      "ms": 33.619,
+      "gbs": 47.91,
+      "gmacs": 95.81,
+      "mac_per_byte": 2.0
+    },
+    {
+      "kernel": "int4",
+      "threads": 12,
+      "bytes": 1610611200,
+      "gmac": 3221222400,
+      "ms": 26.9,
+      "gbs": 59.87,
+      "gmacs": 119.75,
+      "mac_per_byte": 2.0
+    },
+    {
+      "kernel": "int4",
+      "threads": 16,
+      "bytes": 1610611200,
+      "gmac": 3221222400,
+      "ms": 26.682,
+      "gbs": 60.36,
+      "gmacs": 120.73,
+      "mac_per_byte": 2.0
+    },
+    {
+      "kernel": "int4",
+      "threads": 20,
+      "bytes": 1610611200,
+      "gmac": 3221222400,
+      "ms": 29.042,
+      "gbs": 55.46,
+      "gmacs": 110.92,
+      "mac_per_byte": 2.0
+    },
+    {
+      "kernel": "q2k",
+      "threads": 1,
+      "bytes": 1610612480,
+      "gmac": 6442449920,
+      "ms": 479.185,
+      "gbs": 3.36,
+      "gmacs": 13.44,
+      "mac_per_byte": 4.0
+    },
+    {
+      "kernel": "q2k",
+      "threads": 6,
+      "bytes": 1610612480,
+      "gmac": 6442449920,
+      "ms": 131.148,
+      "gbs": 12.28,
+      "gmacs": 49.12,
+      "mac_per_byte": 4.0
+    },
+    {
+      "kernel": "q2k",
+      "threads": 12,
+      "bytes": 1610612480,
+      "gmac": 6442449920,
+      "ms": 99.302,
+      "gbs": 16.22,
+      "gmacs": 64.88,
+      "mac_per_byte": 4.0
+    },
+    {
+      "kernel": "q2k",
+      "threads": 16,
+      "bytes": 1610612480,
+      "gmac": 6442449920,
+      "ms": 97.41,
+      "gbs": 16.53,
+      "gmacs": 66.14,
+      "mac_per_byte": 4.0
+    },
+    {
+      "kernel": "q2k",
+      "threads": 20,
+      "bytes": 1610612480,
+      "gmac": 6442449920,
+      "ms": 94.396,
+      "gbs": 17.06,
+      "gmacs": 68.25,
+      "mac_per_byte": 4.0
+    }
+  ],
+  "verdict": {
+    "compiler": "msvc (без AVX-VNNI)",
+    "topology": {
+      "logical": 20,
+      "p_logical": 12,
+      "e_logical": 8,
+      "physical_cores": 14,
+      "raw": [
+        "logical=20 p_logical=12 e_logical=8 physical_cores=14",
+        "  lp0 efficiency_class=1 (P)",
+        "  lp1 efficiency_class=1 (P)",
+        "  lp2 efficiency_class=1 (P)",
+        "  lp3 efficiency_class=1 (P)",
+        "  lp4 efficiency_class=1 (P)",
+        "  lp5 efficiency_class=1 (P)",
+        "  lp6 efficiency_class=1 (P)",
+        "  lp7 efficiency_class=1 (P)",
+        "  lp8 efficiency_class=1 (P)",
+        "  lp9 efficiency_class=1 (P)",
+        "  lp10 efficiency_class=1 (P)",
+        "  lp11 efficiency_class=1 (P)",
+        "  lp12 efficiency_class=0 (E)",
+        "  lp13 efficiency_class=0 (E)",
+        "  lp14 efficiency_class=0 (E)",
+        "  lp15 efficiency_class=0 (E)",
+        "  lp16 efficiency_class=0 (E)",
+        "  lp17 efficiency_class=0 (E)",
+        "  lp18 efficiency_class=0 (E)",
+        "  lp19 efficiency_class=0 (E)"
+      ]
+    },
+    "best": {
+      "stream": {
+        "kernel": "stream",
+        "threads": 12,
+        "bytes": 1610588160,
+        "gmac": 201323520,
+        "ms": 26.085,
+        "gbs": 61.74,
+        "gmacs": 7.72,
+        "mac_per_byte": 0.12
+      },
+      "q8": {
+        "kernel": "q8",
+        "threads": 12,
+        "bytes": 1610608640,
+        "gmac": 1610608640,
+        "ms": 25.459,
+        "gbs": 63.26,
+        "gmacs": 63.26,
+        "mac_per_byte": 1.0
+      },
+      "int4": {
+        "kernel": "int4",
+        "threads": 16,
+        "bytes": 1610611200,
+        "gmac": 3221222400,
+        "ms": 26.682,
+        "gbs": 60.36,
+        "gmacs": 120.73,
+        "mac_per_byte": 2.0
+      },
+      "q2k": {
+        "kernel": "q2k",
+        "threads": 20,
+        "bytes": 1610612480,
+        "gmac": 6442449920,
+        "ms": 94.396,
+        "gbs": 17.06,
+        "gmacs": 68.25,
+        "mac_per_byte": 4.0
+      }
+    },
+    "llamacpp_ref": {
+      "gbs": 45.31,
+      "bpw": 3.4375,
+      "gmacs": 105.4
+    },
+    "bw_stream_gbs": 61.74,
+    "bw_stream_threads": 12,
+    "llamacpp_bandwidth_share": 0.734,
+    "bandwidth_headroom_x": 1.363,
+    "my_gmacs": {
+      "q8": 63.3,
+      "int4": 120.7,
+      "q2k": 68.2
+    },
+    "best_kernel": "int4",
+    "best_kernel_gmacs": 120.7,
+    "headroom_vs_llamacpp": 1.145,
+    "branch": "MIXED",
+    "max_gain_on_cpu_tier": 1.14,
+    "verdict": "Запас маргинальный: 121 против 105 GMAC/с (+14%).",
+    "action": "Сначала байты (дёшево), формат — только если останется время.",
+    "unpack_cost_ratio_q2k_by_stream": 0.276,
+    "unpack_cost_note": "Мой q2k берёт лишь 28% полосы, но это МОЯ наивная реализация де-кванта, а не ядро llama.cpp. Калибровка: реальный llama.cpp берёт 73% полосы (45.31/61.7), т.е. де-квант у него почти спрятан и упирается он в полосу, а не в инструкции.",
+    "scheduler_note": "Проверено отдельно (--static против work-stealing с захватом 64 строк): на int4 статическая нарезка даёт 101 GMAC/с, work-stealing — 117 (+15%). Причина: E-ядра добирают медленнее, и барьер ждёт их. Это не про формат — это про планировщик, и переносится на любой движок.",
+    "stream_saturation_threads": 12
+  }
+}

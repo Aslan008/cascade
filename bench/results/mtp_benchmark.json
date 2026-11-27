@@ -1,0 +1,59 @@
+{
+  "label": "MTP",
+  "results": [
+    {
+      "prompt_idx": 0,
+      "tps": 55.19158811207687,
+      "pp_tps": 67.87368706836577,
+      "draft_n": 98,
+      "draft_accepted": 78,
+      "accept_rate": 79.59183673469387,
+      "n_tokens": 128,
+      "wall_time": 2.3936851024627686
+    },
+    {
+      "prompt_idx": 1,
+      "tps": 43.692404109680226,
+      "pp_tps": 45.54563672800146,
+      "draft_n": 118,
+      "draft_accepted": 67,
+      "accept_rate": 56.779661016949156,
+      "n_tokens": 128,
+      "wall_time": 3.2585601806640625
+    },
+    {
+      "prompt_idx": 2,
+      "tps": 51.24620357714515,
+      "pp_tps": 69.16904915613759,
+      "draft_n": 109,
+      "draft_accepted": 72,
+      "accept_rate": 66.05504587155964,
+      "n_tokens": 128,
+      "wall_time": 2.725167751312256
+    },
+    {
+      "prompt_idx": 3,
+      "tps": 59.371680636019136,
+      "pp_tps": 46.878479262132736,
+      "draft_n": 98,
+      "draft_accepted": 77,
+      "accept_rate": 78.57142857142857,
+      "n_tokens": 128,
+      "wall_time": 2.370555877685547
+    },
+    {
+      "prompt_idx": 4,
+      "tps": 60.68962378122907,
+      "pp_tps": 75.52204614397019,
+      "draft_n": 96,
+      "draft_accepted": 78,
+      "accept_rate": 81.25,
+      "n_tokens": 128,
+      "wall_time": 2.3143723011016846
+    }
+  ],
+  "avg_tps": 54.038300043230095,
+  "min_tps": 43.692404109680226,
+  "max_tps": 60.68962378122907,
+  "avg_accept": 72.44959443892625
+}

@@ -1,0 +1,73 @@
+{
+  "benchmark_name": "MoE Async Double-Buffered Prefetching (Path #4)",
+  "model_architecture": {
+    "model_name": "Ornith-1.5-35B-A3B",
+    "total_layers": 40,
+    "cpu_moe_layers": 30,
+    "total_experts_per_layer": 256,
+    "active_experts_per_token": 8,
+    "activation_sparsity_pct": 3.125,
+    "active_weights_per_layer_mb": 12.75,
+    "bytes_per_expert": 1671168
+  },
+  "hardware_parameters": {
+    "memory_type": "DDR5-5600 Dual Channel",
+    "effective_read_bandwidth_gbs": 65.0,
+    "simulated_avx2_compute_time_us": 220.0,
+    "theoretical_dram_fetch_time_us": 205.68
+  },
+  "formal_verification_proof": {
+    "theorem": "Async Double-Buffer Mutual Exclusion & Deadlock-Freedom",
+    "solver": "Physics-CDCL 2.0 (Riemannian S3 & CDCL)",
+    "status": "UNSAT",
+    "is_formally_safe": true,
+    "num_transitions_verified": 6,
+    "num_cnf_variables": 132,
+    "num_cnf_clauses": 347,
+    "solver_time_us": 1468.8,
+    "conflicts": 5,
+    "proof_summary": "Machine-checked formal proof: Ping-Pong Double-Buffer automaton is strictly race-free and deadlock-free across 6 transitions. Formula containing 347 CNF clauses yielded UNSAT in 1468.80 us (5 conflicts)."
+  },
+  "lookahead_routing_accuracy": {
+    "candidate_pool_hit_rates_pct": {
+      "M_8": 97.82,
+      "M_12": 100.0,
+      "M_16": 100.0,
+      "M_20": 100.0
+    },
+    "selected_pool_size": 16,
+    "selected_pool_hit_rate_pct": 100.0,
+    "effective_fallback_stall_us": 0.0
+  },
+  "synchronization_overhead": {
+    "num_iterations": 2000.0,
+    "mean_overhead_us": 0.383,
+    "p50_overhead_us": 0.3,
+    "p90_overhead_us": 0.4,
+    "p99_overhead_us": 0.5,
+    "max_overhead_us": 108.0,
+    "passes_5us_contract": true
+  },
+  "performance_comparison": {
+    "sequential_pipeline": {
+      "per_layer_latency_us": 425.68,
+      "full_40_layers_latency_ms": 17.03,
+      "full_40_layers_tokens_per_sec": 58.73,
+      "cpu_30_layers_latency_ms": 12.77,
+      "cpu_30_layers_tokens_per_sec": 78.31
+    },
+    "async_double_buffered_pipeline": {
+      "per_layer_latency_us": 220.3,
+      "full_40_layers_latency_ms": 8.81,
+      "full_40_layers_tokens_per_sec": 113.48,
+      "cpu_30_layers_latency_ms": 6.61,
+      "cpu_30_layers_tokens_per_sec": 151.31
+    },
+    "gains": {
+      "latency_reduction_pct": 48.25,
+      "speedup_factor": 1.93,
+      "speedup_pct": 93.23,
+      "dram_latency_overlap_pct": 99.85
+    }
+  }
+}

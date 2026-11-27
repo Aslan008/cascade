@@ -1,0 +1,23 @@
+{
+  "baseline": {
+    "content": "```python\n\"\"\"Модуль с реализацией LRU-кэша (Least Recently Used).\n\nLRUCache — это кэш фиксированного размера, который при переполнении\nотбрасывает наимее используемый (наименее недавно использованный) элемент.\n\"\"\"\n\nfrom typing import Any, Optional\n\n\nclass LRUCache:\n    \"\"\"Кэш с политикой вытеснения LRU (Least Recently Used).\n\n    Асимптотическая сложность операций get и put: O(1).\n\n    Attributes:\n        capacity: Максимальное количество элементов в кэше.\n\n    Example:\n        >>> cache = LRUCache(2)\n        >>> cache.put(1, 1)\n        >>> cache.put(2, 2)\n        >>> cache.get(1)  # возвращает 1\n        1\n        >>> cache.get(2)  # возвращает 2\n        2\n        >>> cache.put(3, 3)  # вытесняет ключ 2, т.к. он был использован раньше\n        >>> cache.get(2)  # возвращает -1 (не най",
+    "predicted_n": 256,
+    "predicted_per_second": 45.244549451227975,
+    "prompt_per_second": 57.39539688916949,
+    "total_time_s": 6.601246899997932
+  },
+  "ngram_simple": {
+    "content": "```python\n\"\"\"Модуль с реализацией LRU-кэша (Least Recently Used).\n\nLRUCache — это кэш фиксированного размера, который при переполнении\nотбрасывает наимее используемый (наименее недавно использованный) элемент.\n\"\"\"\n\nfrom typing import Any, Optional\n\n\nclass LRUCache:\n    \"\"\"Кэш с политикой вытеснения LRU (Least Recently Used).\n\n    Асимптотическая сложность операций get и put — O(1).\n\n    Attributes:\n        capacity: Максимальное количество элементов в кэше.\n\n    Example:\n        >>> cache = LRUCache(2)\n        >>> cache.put(1, 1)\n        >>> cache.put(2, 2)\n        >>> cache.get(1)  # возвращает 1\n        1\n        >>> cache.get(2)  # возвращает 2\n        2\n        >>> cache.put(3, 3)  # вытесняет ключ 1, т.к. он был использован последним\n        >>> cache.get(1)  # возвращает -1 (не",
+    "predicted_n": 256,
+    "predicted_per_second": 31.997976222115646,
+    "prompt_per_second": 57.8196839618904,
+    "total_time_s": 8.92590410000048
+  },
+  "mtp": {
+    "content": "```python\n\"\"\"Модуль с реализацией LRU-кэша (Least Recently Used).\n\nLRUCache — это кэш фиксированного размера, который при переполнении\nотбрасывает наимее недавно использованный элемент.\n\"\"\"\n\nfrom typing import Any, Hashable, Optional\n\n\nclass LRUCache:\n    \"\"\"Кэш с политикой вытеснения LRU (Least Recently Used).\n\n    Асимптотическая сложность операций get и put — O(1).\n\n    Attributes:\n        capacity: Максимальное количество элементов в кэше.\n\n    Example:\n        >>> cache = LRUCache(2)\n        >>> cache.put(1, 1)\n        >>> cache.put(2, 2)\n        >>> cache.get(1)  # возвращает 1\n        1\n        >>> cache.get(3)  # ключ 3 отсутствует, возвращает None\n        None\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        \"\"\"Инициализирует кэш заданной ёмкости.\n\n        Args:\n            capacity: Максимальное число элементов.",
+    "predicted_n": 256,
+    "predicted_per_second": 49.97268160072494,
+    "prompt_per_second": 59.991467880123714,
+    "total_time_s": 6.026538300000539
+  }
+}

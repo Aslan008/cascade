@@ -1,0 +1,33 @@
+
+
+<think>
+The user is asking about the difference between a process and a thread in an operating system. This is a classic computer science / operating systems question. Let me think about how to explain this clearly.
+
+The user wrote in Russian, so I should respond in Russian.
+
+Let me think about the key concepts:
+
+**Process (Процесс):**
+- An executing instance of a program
+- Has its own memory space (address space)
+- Contains code, data, heap, stack
+- Isolated from other processes
+- Heavier to create and manage
+- Context switching is expensive
+- Communication between processes requires IPC (inter-process communication)
+
+**Thread (Поток):**
+- A unit of execution within a process
+- Multiple threads share the same memory space of their parent process
+- Lighter weight
+- Faster context switching
+- Share heap and global data, but each has its own stack
+- Communication is easier (shared memory)
+- Race conditions and need for synchronization
+
+Let me think about a good analogy to make this clear.
+
+A common analogy:
+- A process is like a factory/company
+- Threads are like workers in that factory
+- Workers share the same building (memory), tools (resources),

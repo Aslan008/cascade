@@ -1,0 +1,31 @@
+
+
+To prove that the sum of two even integers is always even, we begin with the definition of an even integer.
+
+An integer $ n $ is defined to be **even** if there exists an integer $ k $ such that $ n = 2k $.
+
+Let $ a $ and $ b $ be any two even integers. By the definition of even numbers, there exist integers $ m $ and $ n $ such that:
+$$
+a = 2m \quad \text{and} \quad b = 2n.
+$$
+
+Now consider their sum:
+$$
+a + b = 2m + 2n.
+$$
+
+Factoring out the common factor of 2:
+$$
+a + b = 2(m + n).
+$$
+
+Since $ m $ and $ n $ are both integers, and the set of integers is closed under addition, $ m + n $ is also an integer. Let $ p = m + n $, so $ p $ is an integer.
+
+Therefore:
+$$
+a + b = 2p,
+$$
+where $ p $ is an integer.
+
+By the definition of an even number, $ a + b $ is even.
+

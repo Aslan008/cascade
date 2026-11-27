@@ -1,0 +1,12 @@
+{
+  "vocab_size": 248320,
+  "dim": 2048,
+  "core_size": 32768,
+  "recall_pct": 84.0,
+  "pruned_pct": 84.087890625,
+  "avg_candidates": 39512.95,
+  "two_tier_latency_ms": 74.43524700007401,
+  "brute_force_latency_ms": 37.09072300021944,
+  "speedup": 0.4982951557906775,
+  "core_freq_mass_pct": 76.8727395825583
+}

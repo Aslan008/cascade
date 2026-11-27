@@ -1,0 +1,14 @@
+ The function should accept an array that may contain nested arrays of arbitrary depth and return a single flat array containing all the elements.
+
+1. **Goal**: Convert a possibly deeply nested array into a one‑dimensional array, preserving the order of elements.
+2. **Constraint**: No recursion is allowed, so we must use an iterative approach.
+3. **Iterative strategy**: 
+ - Use a stack (an array) to keep track of sub‑arrays that still need to be processed. 
+ - Push the original array onto the stack. 
+ - Repeatedly pop the top of the stack. 
+ - If the popped value is an array, push its elements back onto the stack (so they will be processed later). 
+ - If the popped value is a primitive (non‑array), append it to the result. 
+ - Continue until the stack is empty.
+4. **Why a stack works**: Because we always process the most recently pushed items first, the relative order of elements is preserved (depth‑first traversal yields the same left‑to‑right order as a recursive flatten).
+5. **Edge cases**: 
+ - Non‑array inputs (e.g., a number) should be handled gracefully by treating them as a single element. 

@@ -1,0 +1,143 @@
+{
+  "527499200": {
+    "name": "Unsloth_Gguf_4Kx92237",
+    "points": [
+      [
+        8192,
+        423.3
+      ]
+    ]
+  },
+  "10824755424": {
+    "name": "Qwen3.6-27B-turbo-imx",
+    "points": [],
+    "known_good": {
+      "4096": {
+        "n_gpu_tail": 26,
+        "tps": 9.91
+      }
+    }
+  },
+  "11276076192": {
+    "name": "Qwen3.6-27B-turbo-imx-mtp",
+    "points": [],
+    "known_good": {
+      "8192": {
+        "n_gpu_tail": 17,
+        "mtp_n_max": 2,
+        "tps": 13.3
+      }
+    }
+  },
+  "12810048640": {
+    "name": "Qwen3.6-27B-Q3_K_S-mtp",
+    "points": [],
+    "known_good": {
+      "8192": {
+        "n_gpu_tail": 13,
+        "mtp_n_max": 2,
+        "tps": 9.25
+      }
+    }
+  },
+  "12574489568": {
+    "name": "Qwen3.8-27B",
+    "points": [
+      [
+        8192,
+        1177.3
+      ]
+    ]
+  },
+  "10790087680": {
+    "name": "Qwen3.8-27B",
+    "points": [
+      [
+        8192,
+        1180.1
+      ],
+      [
+        65536,
+        2534.4
+      ]
+    ]
+  },
+  "18728777920": {
+    "name": "Src",
+    "points": [
+      [
+        8192,
+        572.0
+      ]
+    ],
+    "known_good": {
+      "8192": {
+        "n_gpu_tail": 10,
+        "mtp_n_max": null,
+        "tps": 42.6
+      },
+      "8192_batch": {
+        "n_gpu_tail": 10,
+        "tps": 54.99,
+        "np": 2,
+        "threads": 16,
+        "note": "batch mode combined throughput (2 parallel slots)"
+      }
+    },
+    "threads_opt": 16,
+    "n_cpu_moe_opt": 30
+  },
+  "7206168928": {
+    "name": "Hf",
+    "points": [
+      [
+        8192,
+        573.3
+      ]
+    ]
+  },
+  "14857827904": {
+    "name": "Ornith-1.5-35B-A3B-IQ4_XS-turbo-mtp-PackedDRAM",
+    "points": [
+      [
+        8192,
+        572.0
+      ]
+    ],
+    "known_good": {
+      "8192": {
+        "n_gpu_tail": 10,
+        "mtp_n_max": 2,
+        "tps": 52.4,
+        "threads": 16,
+        "ncmoe": 30
+      }
+    },
+    "threads_opt": 16,
+    "n_cpu_moe_opt": 30
+  },
+  "7492338944": {
+    "name": "Ternary-Bonsai-2.5-27B",
+    "points": [
+      [
+        8192,
+        496.3
+      ]
+    ],
+    "known_good": {
+      "8192": {
+        "n_gpu_tail": 64,
+        "mtp_n_max": null,
+        "kv_quant": "tbq3_0",
+        "tps": 28.9
+      },
+      "32768": {
+        "n_gpu_tail": 64,
+        "mtp_n_max": null,
+        "kv_quant": "tbq3_0",
+        "tps": 28.9
+      }
+    },
+    "threads_opt": 6
+  }
+}

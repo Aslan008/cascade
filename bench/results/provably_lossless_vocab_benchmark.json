@@ -1,0 +1,65 @@
+{
+  "benchmark_timestamp": "2026-11-10T16:34:02Z",
+  "config": {
+    "vocab_size": 248320,
+    "dim": 2048,
+    "core_size": 32768,
+    "n_clusters": 128
+  },
+  "performance": {
+    "t_full_ms": 36.32591800036607,
+    "t_core_ms": 5.061404000589391,
+    "t_active_ms": 5.613685999705922,
+    "head_speedup": 6.470956516319053
+  },
+  "physics_cdcl_verification": {
+    "proofs_attempted": 576,
+    "proofs_unsat_certified": 576,
+    "unsat_rate_pct": 100.0,
+    "empirical_leaks": 0,
+    "avg_cdcl_time_us": 172.8642361437475
+  },
+  "speculative_speedup": {
+    "t_target_ms": 35.0,
+    "t_draft_full_ms": 38.82591800036607,
+    "t_draft_active_ms": 8.113685999705922,
+    "draft_speedup": 4.785237930303602,
+    "alpha_table": [
+      {
+        "alpha": 1.0,
+        "gamma": 2.0,
+        "speedup_full": 0.621,
+        "speedup_active": 1.366,
+        "net_gain": 2.199
+      },
+      {
+        "alpha": 2.0,
+        "gamma": 3.0,
+        "speedup_full": 0.693,
+        "speedup_active": 1.769,
+        "net_gain": 2.553
+      },
+      {
+        "alpha": 3.0,
+        "gamma": 4.0,
+        "speedup_full": 0.736,
+        "speedup_active": 2.075,
+        "net_gain": 2.821
+      },
+      {
+        "alpha": 4.0,
+        "gamma": 5.0,
+        "speedup_full": 0.764,
+        "speedup_active": 2.316,
+        "net_gain": 3.032
+      },
+      {
+        "alpha": 5.0,
+        "gamma": 6.0,
+        "speedup_full": 0.784,
+        "speedup_active": 2.509,
+        "net_gain": 3.202
+      }
+    ]
+  }
+}

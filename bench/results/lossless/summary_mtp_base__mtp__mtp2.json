@@ -1,0 +1,34 @@
+{
+  "n_predict": 256,
+  "prompts": 10,
+  "mtp_base_vs_mtp": {
+    "identical": 1,
+    "total": 10,
+    "mismatched_prompts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "mtp_base_vs_mtp2": {
+    "identical": 1,
+    "total": 10,
+    "mismatched_prompts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "generated": "2026-11-05T13:58:42",
+  "n_max": 3,
+  "raw": [
+    {
+      "n_cpu_blocks": 34,
+      "vram_mib": 7925,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 80,
+        "prompt_ms": 810.295,
+        "prompt_per_token_ms": 10.1286875,
+        "prompt_per_second": 98.72947506772226,
+        "predicted_n": 228,
+        "predicted_ms": 17464.123,
+        "predicted_per_token_ms": 76.93446255506608,
+        "predicted_per_second": 12.998076112954541,
+        "draft_n": 189,
+        "draft_n_accepted": 164
+      }
+    }
+  ],
+  "analysis": [
+    {
+      "n_cpu_blocks": 34,
+      "gpu_ffn_blocks": 29,
+      "vram_mib": 7925,
+      "tps": 13.06,
+      "ms_per_pass": 272.9,
+      "tokens_per_pass": 3.562,
+      "acceptance": 0.868
+    }
+  ]
+}

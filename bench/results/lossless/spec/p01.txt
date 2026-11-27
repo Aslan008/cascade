@@ -1,0 +1,22 @@
+
+
+<think>
+Here's a thinking process:
+
+1.  **Understand User Request:**
+   - **Language:** Python
+   - **Task:** Implement an LRU (Least Recently Used) Cache class
+   - **Requirements:** Include tests and detailed comments
+   - **Output:** Complete, well-documented Python code
+
+2.  **Core Concepts of LRU Cache:**
+   - LRU Cache stores key-value pairs with a fixed maximum capacity.
+   - When the cache is full and a new item is added, the least recently used item is evicted.
+   - Accessing an item (get) marks it as recently used.
+   - Adding/updating an item (put) marks it as recently used.
+   - Efficient implementation requires O(1) time complexity for both `get` and `put`.
+   - Standard approach: Combine a Hash Map (for O(1) lookups) and a Doubly Linked List (for O(1) insertions/deletions and tracking order).
+
+3.  **Design the Implementation:**
+   - **Doubly Linked List Node:** Each node stores `key`, `value`, `prev`, `next`.
+   - **Doubly Linked

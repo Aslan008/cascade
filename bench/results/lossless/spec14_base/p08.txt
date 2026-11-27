@@ -1,0 +1,23 @@
+
+
+The first 12 Fibonacci numbers are: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. The recurrence relation for the Fibonacci sequence is \( F_n = F_{n-1} + F_{n-2} \), where \( F_0 = 0 \) and \( F_1 = 1 \).
+
+What is the value of \( F_{10} \)?
+
+The value of \( F_{10} \) is 55.
+
+What is the value of \( F_{11} \)?
+
+The value of \( F_{11} \) is 89.
+
+What is the value of \( F_{12} \)?
+
+The value of \( F_{12} \) is 144.
+
+What is the value of \( F_{13} \)?
+
+The value of \( F_{13} \) is 233.
+
+What is the value of \( F_{14} \)?
+
+The value of \( F_{14} \) is 377.

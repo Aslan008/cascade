@@ -1,0 +1,184 @@
+{
+  "benchmark_name": "Lipschitz Early-Exit Speculative Verification",
+  "timestamp": "2026-11-10T17:06:47Z",
+  "architecture": {
+    "model_family": "64-Layer Transformer / Ternary-Bonsai-27B / Qwen3.6-27B",
+    "total_layers": 64,
+    "mean_lipschitz_constant_per_layer": 1.018,
+    "delta_h_norm": 0.25,
+    "default_w_diff_norm": 2.0,
+    "intermediate_bound_layer_0": 1.5661,
+    "intermediate_bound_layer_32": 0.8849,
+    "intermediate_bound_layer_48": 0.6652,
+    "intermediate_bound_layer_63": 0.509
+  },
+  "formal_verification_guarantees": {
+    "mathematical_theorem": "Lipschitz Non-Surpassability Theorem (Theorem 1)",
+    "soundness_invariant": "Delta Logit_L <= Delta Logit_l + ||w_draft - w*|| * prod_{k=l+1}^L Lip_k * ||Delta h||",
+    "early_exit_criterion": "Delta Logit_l < -Bound(l, L)",
+    "false_early_exit_rate_pct": 0.0,
+    "formal_refutation_engine": "Physics-CDCL 2.0",
+    "solver_unsat_proof_status": "PROVEN_UNSAT"
+  },
+  "primary_results_alpha_65": {
+    "total_tokens": 10000,
+    "accepted_tokens": 6473,
+    "rejected_tokens": 3527,
+    "early_exited_tokens": 3527,
+    "false_early_exits": 0,
+    "false_early_exit_rate_pct": 0.0,
+    "total_layers_baseline": 640000,
+    "actual_layers_evaluated": 542583,
+    "layers_saved": 97417,
+    "saved_ratio_rejected_pct": 43.16,
+    "saved_ratio_total_pct": 15.22,
+    "speedup_factor": 1.18,
+    "avg_check_latency_us": 0.21,
+    "p50_check_latency_us": 0.2,
+    "p95_check_latency_us": 0.3,
+    "p99_check_latency_us": 0.3,
+    "avg_cdcl_proof_latency_us": 100.8
+  },
+  "acceptance_rate_sweep": {
+    "alpha_50": {
+      "total_tokens": 10000,
+      "accepted_tokens": 5073,
+      "rejected_tokens": 4927,
+      "early_exited_tokens": 4927,
+      "false_early_exits": 0,
+      "false_early_exit_rate_pct": 0.0,
+      "total_layers_baseline": 640000,
+      "actual_layers_evaluated": 501344,
+      "layers_saved": 138656,
+      "saved_ratio_rejected_pct": 43.97,
+      "saved_ratio_total_pct": 21.66,
+      "speedup_factor": 1.277,
+      "avg_check_latency_us": 0.21,
+      "p50_check_latency_us": 0.2,
+      "p95_check_latency_us": 0.3,
+      "p99_check_latency_us": 0.3,
+      "avg_cdcl_proof_latency_us": 96.62
+    },
+    "alpha_65": {
+      "total_tokens": 10000,
+      "accepted_tokens": 6473,
+      "rejected_tokens": 3527,
+      "early_exited_tokens": 3527,
+      "false_early_exits": 0,
+      "false_early_exit_rate_pct": 0.0,
+      "total_layers_baseline": 640000,
+      "actual_layers_evaluated": 542583,
+      "layers_saved": 97417,
+      "saved_ratio_rejected_pct": 43.16,
+      "saved_ratio_total_pct": 15.22,
+      "speedup_factor": 1.18,
+      "avg_check_latency_us": 0.21,
+      "p50_check_latency_us": 0.2,
+      "p95_check_latency_us": 0.3,
+      "p99_check_latency_us": 0.3,
+      "avg_cdcl_proof_latency_us": 100.8
+    },
+    "alpha_80": {
+      "total_tokens": 10000,
+      "accepted_tokens": 8077,
+      "rejected_tokens": 1923,
+      "early_exited_tokens": 1923,
+      "false_early_exits": 0,
+      "false_early_exit_rate_pct": 0.0,
+      "total_layers_baseline": 640000,
+      "actual_layers_evaluated": 585258,
+      "layers_saved": 54742,
+      "saved_ratio_rejected_pct": 44.48,
+      "saved_ratio_total_pct": 8.55,
+      "speedup_factor": 1.094,
+      "avg_check_latency_us": 0.21,
+      "p50_check_latency_us": 0.2,
+      "p95_check_latency_us": 0.3,
+      "p99_check_latency_us": 0.3,
+      "avg_cdcl_proof_latency_us": 112.35
+    }
+  },
+  "bonsai_checkpoint_architecture": {
+    "total_tokens": 10000,
+    "accepted_tokens": 6584,
+    "rejected_tokens": 3416,
+    "early_exited_tokens": 3416,
+    "false_early_exits": 0,
+    "false_early_exit_rate_pct": 0.0,
+    "total_layers_baseline": 640000,
+    "actual_layers_evaluated": 544247,
+    "layers_saved": 95753,
+    "saved_ratio_rejected_pct": 43.8,
+    "saved_ratio_total_pct": 14.96,
+    "speedup_factor": 1.176,
+    "avg_check_latency_us": 0.22,
+    "p50_check_latency_us": 0.2,
+    "p95_check_latency_us": 0.3,
+    "p99_check_latency_us": 0.4,
+    "avg_cdcl_proof_latency_us": 104.43
+  },
+  "draft_length_sweep": {
+    "K_4": {
+      "draft_length": 4,
+      "total_tokens": 8000,
+      "saved_layers_rejected_pct": 43.4,
+      "saved_layers_total_pct": 15.31,
+      "speedup_factor": 1.181,
+      "false_early_exits": 0
+    },
+    "K_6": {
+      "draft_length": 6,
+      "total_tokens": 12000,
+      "saved_layers_rejected_pct": 43.85,
+      "saved_layers_total_pct": 15.8,
+      "speedup_factor": 1.188,
+      "false_early_exits": 0
+    },
+    "K_8": {
+      "draft_length": 8,
+      "total_tokens": 16000,
+      "saved_layers_rejected_pct": 44.23,
+      "saved_layers_total_pct": 15.51,
+      "speedup_factor": 1.184,
+      "false_early_exits": 0
+    }
+  },
+  "latency_benchmarks": {
+    "fast_check_latency": {
+      "iterations": 20000,
+      "mean_us": 0.17500001085863914,
+      "median_p50_us": 0.200001522898674,
+      "p90_us": 0.200001522898674,
+      "p95_us": 0.200001522898674,
+      "p99_us": 0.200001522898674,
+      "min_us": 0.09999348549172282,
+      "max_us": 13.899996702093631,
+      "throughput_checks_per_sec": 5714285.359717928
+    },
+    "physics_cdcl_unsat_proof_latency": {
+      "available": true,
+      "iterations": 500,
+      "mean_us": 68.06240027071908,
+      "median_p50_us": 66.999997216044,
+      "p90_us": 74.29999895975925,
+      "p95_us": 77.109997801017,
+      "p99_us": 86.50600371765904,
+      "min_us": 58.89999738428742,
+      "max_us": 95.10000381851569,
+      "avg_conflicts": 0.0,
+      "throughput_proofs_per_sec": 14692.399856932565
+    },
+    "target_check_latency_us": 20.0,
+    "check_latency_target_met": true
+  },
+  "target_validation": {
+    "target_saved_layers_rejected_pct_range": [
+      30.0,
+      50.0
+    ],
+    "actual_saved_layers_rejected_pct": 43.16,
+    "target_savings_met": true,
+    "target_check_latency_met": true,
+    "target_zero_false_exits_met": true
+  }
+}

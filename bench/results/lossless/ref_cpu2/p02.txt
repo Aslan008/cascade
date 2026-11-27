@@ -1,0 +1,18 @@
+
+
+<think>
+Here's a thinking process that leads to the explanation of the difference between a process and a thread in an operating system:
+
+1.  **Analyze the Request:**
+    *   **Topic:** Difference between a Process (Процесс) and a Thread (Поток).
+    *   **Context:** Operating Systems (Операционная система).
+    *   **Language:** Russian.
+    *   **Goal:** Explain the concepts clearly, highlighting the key differences.
+
+2.  **Define the Core Concepts:**
+    *   *Process:* An instance of a running program. It has its own memory space, resources, and state. It's the unit of resource allocation.
+    *   *Thread:* A sequence of programmed instructions within a process. It's the unit of CPU utilization. Threads share the process's resources (memory, file handles) but have their own execution context (stack, registers).
+
+3.  **Identify Key Differences (The "Vs." List):**
+    *   **Memory:** Processes have separate memory spaces. Threads share the same memory space.
+    *   **Isolation:** Processes are isolated from each other (crash in one doesn't affect others). Threads

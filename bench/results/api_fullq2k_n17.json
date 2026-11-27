@@ -1,0 +1,29 @@
+﻿[
+    {
+        "tag":  "fullq2k_n17",
+        "run":  1,
+        "tps":  12.976960977213825,
+        "draft_n":  195,
+        "draft_n_accepted":  156,
+        "predicted_n":  256,
+        "predicted_ms":  19727.269
+    },
+    {
+        "tag":  "fullq2k_n17",
+        "run":  2,
+        "tps":  12.592326718147968,
+        "draft_n":  197,
+        "draft_n_accepted":  155,
+        "predicted_n":  256,
+        "predicted_ms":  20329.841
+    },
+    {
+        "tag":  "fullq2k_n17",
+        "run":  3,
+        "tps":  12.302470263944212,
+        "draft_n":  197,
+        "draft_n_accepted":  155,
+        "predicted_n":  256,
+        "predicted_ms":  20808.829
+    }
+]

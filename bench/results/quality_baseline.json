@@ -1,0 +1,53 @@
+{
+  "label": "baseline",
+  "results": [
+    {
+      "id": "reasoning",
+      "prompt": "If a train leaves Moscow at 3 PM traveling at 120 km/h, and another train leaves Saint Petersburg at 3:30 PM traveling at 90 km/h toward Moscow (distance 650 km), at what time will they meet? Think step by step.",
+      "text": "\n\n<think>\nLet me work through this problem carefully.\n\nTrain A leaves Moscow at 3 PM traveling at 120 km/h toward Saint Petersburg.\nTrain B leaves Saint Petersburg at 3:30 PM traveling at 90 km/h toward Moscow.\nDistance between Moscow and Saint Petersburg = 650 km.\n\nFirst, let me figure out how far Train A has traveled by 3:30 PM (when Train B starts).\n\nFrom 3 PM to 3:30 PM = 0.5 hours.\nDistance covered by Train A in 0.5 hours = 120 × 0.5 = 60 km.\n\nSo at 3:30 PM, the distance between the two trains = 650 - 60 = 590 km.\n\nNow both trains are moving toward each other. Their combined speed = 120 + 90 = 210 km/h.\n\nTime to meet after 3:30 PM = 590 / 210 = 2.8095... hours.\n\nLet me compute: 590 / 210 = 2.80952... hours.\n\n0.80952 hours × 60 = 48.57 minutes.\n\nSo they meet at 3:30 PM + 2 hours ",
+      "tokens": 300,
+      "elapsed": 8.97,
+      "tps": 33.44
+    },
+    {
+      "id": "coding",
+      "prompt": "Write a Python function that takes a list of integers and returns the longest increasing subsequence. Include type hints and a docstring.",
+      "text": "\n\n<think>\nThe user wants a Python function that finds the longest increasing subsequence (LIS) of a list of integers. I need to:\n\n1. Include type hints\n2. Include a docstring\n3. Return the actual subsequence (not just its length)\n\nLet me think about the algorithm. There are two common approaches:\n\n1. **Dynamic Programming (O(n²))**: For each element, find the longest increasing subsequence ending at that element.\n\n2. **Binary Search (O(n log n))**: Maintain a list of the smallest tail of all increasing subsequences of various lengths.\n\nLet me implement both, but I'll provide the O(n log n) one as the primary solution since it's more efficient, and maybe mention the DP approach.\n\nActually, let me think about what's most useful. The O(n log n) approach is more elegant and efficient. Let me implement that one with the backtracking to reconstruct the actual subsequence.\n\nLet me write the O(n log n) algorithm:\n\n```python\nimport bisect\nfrom typing import List\n\ndef longest_increasing_subsequence(nums: List[int]) -> List[int]:\n    \"\"\"\n    Find the longest strictly increasing subsequence in a list of integers.\n    \n    A subsequence is derived from the list by deleting some (or no) elements\n    without changing the order of the remaining elements.\n    \n    Args:\n        nums: A list of integers.\n    \n    Returns:\n        The longest strictly increasing subsequence. If the input list is empty,\n        an empty list is returned. If there are multiple subsequences of the same\n        maximum length, one of them",
+      "tokens": 350,
+      "elapsed": 8.05,
+      "tps": 43.5
+    },
+    {
+      "id": "creative",
+      "prompt": "Write a short poem about a lighthouse keeper who discovers that the sea can speak. 4 stanzas, rhyming.",
+      "text": "\n\n<think>\nThe user wants a short poem about a lighthouse keeper who discovers the sea can speak. Requirements:\n- 4 stanzas\n- Rhyming\n- Short\n\nLet me craft something evocative and atmospheric. A lighthouse keeper is a solitary figure, often associated with loneliness, duty, and the sea. The discovery that the sea can speak is a magical, mysterious element.\n\nLet me think about rhyme scheme. I'll use ABAB or AABB. Let me go with ABAB for a flowing feel, or maybe AABB for simplicity. Let me try ABAB.\n\nLet me write:\n\nStanza 1: Introduce the keeper, solitude, the lighthouse\nStanza 2: The first sign that the sea speaks\nStanza 3: What the sea tells him\nStanza 4: The transformation / his response\n\nLet me draft:\n\nStanza 1:\nFor thirty years he kept the flame,\nAlone upon the crashing rock,\nWhere salt and wind and silence came,\nAnd no voice but the gulls' own talk.\n\nHmm, \"gulls' own talk\" is a bit awkward. Let me revise.\n\nFor thirty years he kept the light,\nAlone upon the blackest stone,\nWhere only wind and waves took flight,\nAnd no one called him by his name.\n\nStanza 2:\nBut one night, through the roaring dark,\nA",
+      "tokens": 300,
+      "elapsed": 6.67,
+      "tps": 45.0
+    },
+    {
+      "id": "factual",
+      "prompt": "Explain the difference between nuclear fusion and nuclear fission. Include where each occurs naturally and the energy output comparison.",
+      "text": "\n\n<think>\nThe user wants an explanation of the difference between nuclear fusion and nuclear fission, including where each occurs naturally and an energy output comparison. Let me provide a clear, well-organized explanation.\n\nLet me think through the key points:\n\n**Nuclear Fission:**\n- Splitting of heavy atomic nuclei into lighter ones\n- Typically involves uranium-235, plutonium-239\n- Releases neutrons that can trigger chain reactions\n- Occurs naturally: rare natural nuclear reactors (Oklo, Gabon), spontaneous fission of heavy elements, also involved in natural radioactive decay\n- Energy: ~200 MeV per fission event of U-235\n\n**Nuclear Fusion:**\n- Combining of light atomic nuclei into heavier ones\n- Typically hydrogen isotopes (deuterium, tritium) forming helium\n- Requires extremely high temperatures and pressures\n- Occurs naturally: stars (including our Sun), also occurs in supernovae, gas giants possibly\n- Energy: ~17.6 MeV per D-T fusion reaction, but per unit mass, fusion releases more energy than fission\n\n**Energy Output Comparison:**\n- Fusion releases more energy per unit mass of fuel than fission\n- Fission of U-235: ~82 TJ/kg\n- Fusion of deuterium-tritium: ~340 TJ/kg (roughly 4x more)\n-",
+      "tokens": 300,
+      "elapsed": 6.64,
+      "tps": 45.2
+    },
+    {
+      "id": "math",
+      "prompt": "Solve: find all real solutions to x^4 - 5x^2 + 6 = 0. Show your work.",
+      "text": "\n\n<think>\nWe need to solve x^4 - 5x^2 + 6 = 0.\n\nThis is a quadratic in form. Let u = x^2. Then the equation becomes:\nu^2 - 5u + 6 = 0\n\nFactor: (u - 2)(u - 3) = 0\n\nSo u = 2 or u = 3.\n\nSince u = x^2:\nx^2 = 2 → x = ±√2\nx^2 = 3 → x = ±√3\n\nSo the real solutions are x = √2, -√2, √3, -√3.\n\nLet me verify:\nFor x^2 = 2: x^4 = 4, 5x^2 = 10, so 4 - 10 + 6 = 0. ✓\nFor x^2 = 3: x^4 = 9, 5x^2 = 15, so 9 - 15 + 6 = 0. ✓\n\nAll four solutions are real.\n</think>\n\n# Solving x⁴ - 5",
+      "tokens": 250,
+      "elapsed": 5.71,
+      "tps": 43.79
+    },
+    {
+      "id": "instruction",
+      "prompt": "Give me 3 practical tips for improving sleep quality, each with a brief explanation of why it works.",
+      "text": "\n\n<think>\nThe user is asking for practical sleep tips with explanations. This is a straightforward health/wellness question. Let me think about what actually works for sleep quality based on established sleep science.\n\nLet me brainstorm evidence-based sleep improvement strategies:\n\n1. **Consistent sleep schedule** - Going to bed and waking up at the same time daily. This regulates the circadian rhythm. Very well supported by research.\n\n2. **Limit blue light/screens before bed** - Blue light suppresses melatonin production. This is well documented.\n\n3. **Caffeine management** - Caffeine has a half-life of several hours and can disrupt sleep if consumed too late in the day.\n\n4. **Cool, dark room** - Temperature and light affect sleep. Optimal sleep temperature is around 65-68°F (18-20°C).\n\n5. **No eating heavy meals before bed** - Digestion can interfere with sleep.\n\n6. **Limit alcohol** - Alcohol may help you fall asleep but disrupts sleep architecture and REM sleep.\n\n7. **Exercise regularly** - But not too close to bedtime.\n\n8. **Wind-down routine** - Helps signal to the body",
+      "tokens": 250,
+      "elapsed": 5.56,
+      "tps": 44.93
+    }
+  ]
+}

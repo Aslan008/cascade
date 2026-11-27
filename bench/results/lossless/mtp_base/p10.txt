@@ -1,0 +1,19 @@
+
+
+To prove that the sum of two even integers is always even, we begin by recalling the definition of an even integer. An integer is even if it can be expressed as twice some integer. That is, an integer $ n $ is even if there exists an integer $ k $ such that $ n = 2k $.
+
+Let $ a $ and $ b $ be any two even integers. By the definition of even integers:
+- Since $ a $ is even, there exists an integer $ k_1 $ such that $ a = 2k_1 $.
+- Since $ b $ is even, there exists an integer $ k_2 $ such that $ b = 2k_2 $.
+
+Now consider the sum $ a + b $:
+$$
+a + b = 2k_1 + 2k_2
+$$
+
+Factor out the common factor of 2:
+$$
+a + b = 2(k_1 + k_2)
+$$
+
+Since $ k_1 $ and $ k_2 $ are both integers, their sum $ k_1 + k_2 $ is also an integer (because the set of integers is closed under addition). Let $ k_3 = k

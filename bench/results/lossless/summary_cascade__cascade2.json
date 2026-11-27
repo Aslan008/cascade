@@ -1,0 +1,9 @@
+{
+  "n_predict": 256,
+  "prompts": 10,
+  "cascade_vs_cascade2": {
+    "identical": 10,
+    "total": 10,
+    "mismatched_prompts": []
+  }
+}

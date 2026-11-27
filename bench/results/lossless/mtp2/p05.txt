@@ -1,0 +1,15 @@
+
+
+<think>
+Here's a thinking process:
+
+1.  **Understand User Request:**
+   - **Goal:** Write a SQL query to return the top 3 salaries per department.
+   - **Requirement:** Include a short explanation.
+   - **Implicit Assumptions:** Need a typical table structure (e.g., `employees` table with columns like `employee_id`, `name`, `department_id`, `salary`). I should make reasonable assumptions and state them clearly.
+
+2.  **Identify Key SQL Concepts:**
+   - "Top 3 salaries per department" implies grouping by department and ranking salaries within each group.
+   - Window functions are ideal for this: `RANK()`, `DENSE_RANK()`, or `ROW_NUMBER()`.
+   - `DENSE_RANK()` is usually preferred for "top N" because it handles ties correctly (if two employees have the same salary, they get the same rank, and the next salary gets the next rank number). `RANK()` skips numbers after ties. `ROW_NUMBER()` arbitrarily breaks ties. I'll use `DENSE_RANK()` as it's standard for this use case, but I'll mention the alternatives.
+   - Need to filter the ranked results to

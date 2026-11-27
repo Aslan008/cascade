@@ -1,0 +1,192 @@
+﻿/* microbench_unpack.c — чем на самом деле ограничен CPU-ярус.
+ *
+ * Вопрос, на который отвечает бенчмарк (и который решает судьбу «формата под VNNI»):
+ *   45.31 ГБ/с на CPU-ярусе — это потолок ПАМЯТИ или потолок ИНСТРУКЦИЙ РАСПАКОВКИ?
+ *
+ * Метод: все ядра читают РАВНОЕ число байт (по умолчанию 96 МБ, >> 24 МБ L3),
+ * поэтому сравнимы напрямую. Меряем GB/s и GMAC/s. Отношение
+ *   gbs_kernel / gbs_stream
+ * и есть ответ:
+ *   ~1.0  -> ярус ограничен полосой; распаковка бесплатна; «формат под VNNI» не даст ничего,
+ *            единственный рычаг — МЕНЬШЕ БАЙТ (низкий ранг, тернар, прунинг);
+ *   ~0.5  -> ярус ограничен инструкциями; формат с распаковкой в 1 инструкцию даёт до 2x.
+ *
+ * Ядра:
+ *   stream      — чтение байт без арифметики. Потолок полосы на этой машине. КОНТРОЛЬ.
+ *   q8          — int8 веса x int8 активация, maddubs/madd (или dpbusd). Нулевая распаковка,
+ *                 1 байт/вес. Верхняя граница «MAC на инструкцию».
+ *   int4_vnni   — 4 бита в раскладке, готовой к dpbusd: and+srli+dpbusd, без перестановок.
+ *                 Моделирует предлагаемый формат.
+ *   int4_ggml   — 4 бита в порядке ggml Q4_0 (младшие половинки/старшие половинки),
+ *                 требует vpshufb для разделения. Моделирует текущий формат.
+ *   q4k_fma     — 4 бита + fp16-скейл на 32 веса, де-квант в fp32 и FMA. Моделирует
+ *                 текущий путь llama.cpp для блоков.
+ *   q2k_fma     — 2 бита + скейл/min на 16 весов, де-квант в fp32 и FMA. Самый дорогой
+ *                 де-квант и самые дешёвые байты. Моделирует turbo Q2_K.
+ *
+ * Каждое ядро проверяется на маленькой матрице против скалярного эталона того же
+ * раскладка (--verify, по умолчанию вкл). Расхождение = выход, а не мусорные цифры.
+ *
+ * Сборка: см. scripts/microbench_unpack.py (cl /arch:AVX2 либо gcc -mavx2 -mavxvnni).
+ * Вывод: CSV в stdout вида  kernel,threads,bytes,gmac,ms,gbs,gmacs,mac_per_byte
+ */
+
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <windows.h>
+#include <intrin.h>
+
+#if defined(__AVX2__) || defined(_M_AVX2)
+#include <immintrin.h>
+#define HAVE_AVX2 1
+#if defined(__AVXVNNI__)
+#define HAVE_VNNI 1
+#endif
+/* MSVC не определяет __AVXVNNI__ даже под /arch:AVX10.1 — даём ручной опт-ин,
+ * чтобы драйвер мог собрать настоящий vpdpbusd и сверить с maddubs-путём. */
+#if defined(FORCE_VNNI) && !defined(HAVE_VNNI)
+#define HAVE_VNNI 1
+#endif
+#endif
+
+/* ---------------------------------------------------------------- утилиты */
+
+static volatile uint64_t g_sink = 0;
+
+static double qpc_ms(void)
+{
+    static double inv = 0.0;
+    LARGE_INTEGER f, t;
+    if (inv == 0.0) { QueryPerformanceFrequency(&f); inv = 1000.0 / (double)f.QuadPart; }
+    QueryPerformanceCounter(&t);
+    return (double)t.QuadPart * inv;
+}
+
+static void* xaligned(size_t bytes, size_t align)
+{
+    void* p = _aligned_malloc(bytes, align);
+    if (!p) { fprintf(stderr, "FATAL: alloc %zu bytes failed\n", bytes); exit(2); }
+    return p;
+}
+
+/* Детерминированный ПСЧ, чтобы прогоны были сравнимы между собой. */
+static uint32_t g_rng = 0x12345678u;
+static uint32_t rng_next(void)
+{
+    g_rng ^= g_rng << 13; g_rng ^= g_rng >> 17; g_rng ^= g_rng << 5;
+    return g_rng;
+}
+
+/* --------------------------------------------- топология: P-ядра vs E-ядра */
+
+typedef struct { int logical; int p_logical; int e_logical; int cores; int* lp_class; } topo_t;
+
+static topo_t detect_topo(void)
+{
+    topo_t t = { 0, 0, 0, 0, NULL };
+    DWORD len = 0;
+    GetLogicalProcessorInformationEx(RelationProcessorCore, NULL, &len);
+    if (!len) return t;
+    SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX* buf = (void*)malloc(len);
+    if (!buf) return t;
+    if (!GetLogicalProcessorInformationEx(RelationProcessorCore, buf, &len)) { free(buf); return t; }
+
+    /* -1 == логического процессора с таким номером в этой группе нет */
+    t.lp_class = (int*)malloc(64 * sizeof(int));
+    for (int i = 0; i < 64; i++) t.lp_class[i] = -1;
+    BYTE* p = (BYTE*)buf;
+    BYTE* end = p + len;
+    while (p < end) {
+        SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX* e = (void*)p;
+        if (e->Relationship == RelationProcessorCore) {
+            /* EfficiencyClass живёт в PROCESSOR_RELATIONSHIP (одна на ядро),
+             * а не в GROUP_AFFINITY: >0 == P-ядро, 0 == E-ядро.
+             * Физических ядер считаем по одному разу, логических — по маске. */
+            BYTE eff = e->Processor.EfficiencyClass;
+            t.cores++;
+            for (WORD i = 0; i < e->Processor.GroupCount; i++) {
+                KAFFINITY mask = e->Processor.GroupMask[i].Mask;
+                for (int b = 0; b < 64; b++) {
+                    if (mask & ((KAFFINITY)1 << b)) {
+                        if (b < 64) t.lp_class[b] = (int)eff;
+                        t.logical++;
+                        if (eff > 0) t.p_logical++; else t.e_logical++;
+                    }
+                }
+            }
+        }
+        p += e->Size;
+    }
+    free(buf);
+    return t;
+}
+
+typedef struct {
+    uint8_t* w;          /* матрица в формате ядра */
+    float*   scales;     /* скейлы (q4k/q2k) */
+    int8_t*  act;        /* активация K int8 */
+    size_t   rows;
+    size_t   K;
+    size_t   row_bytes;
+} mat_t;
+
+typedef double (*kernel_fn)(const mat_t*, size_t r0, size_t r1);
+
+/* ------------------------------------------------------ скалярные эталоны */
+
+static double ref_q8(const mat_t* m, size_t r0, size_t r1)
+{
+    int64_t acc = 0;
+    for (size_t r = r0; r < r1; r++) {
+        const int8_t* w = (const int8_t*)(m->w + r * m->row_bytes);
+        for (size_t i = 0; i < m->K; i++) acc += (int32_t)w[i] * (int32_t)m->act[i];
+    }
+    return (double)acc;
+}
+
+static double ref_int4(const mat_t* m, size_t r0, size_t r1)
+{
+    int64_t acc = 0;
+    for (size_t r = r0; r < r1; r++) {
+        const uint8_t* w = m->w + r * m->row_bytes;
+        for (size_t i = 0; i < m->K; i++) {
+            uint8_t b = w[i >> 1];
+            acc += (i & 1) ? (int32_t)(b >> 4) : (int32_t)(b & 0x0F); /* 0..15, unsigned */
+        }
+    }
+    return (double)acc;
+}
+
+static double ref_q4k(const mat_t* m, size_t r0, size_t r1)
+{
+    double acc = 0.0;
+    for (size_t r = r0; r < r1; r++) {
+        const uint8_t* w = m->w + r * m->row_bytes;
+        const float* sc = m->scales + r * (m->K / 32);
+        for (size_t i = 0; i < m->K; i++) {
+            uint8_t b = w[i >> 1];
+            int q = (i & 1) ? (b >> 4) : (b & 0x0F);
+            acc += (double)sc[i >> 5] * (double)(q - 8) * (double)m->act[i];
+        }
+    }
+    return acc;
+}
+
+static double ref_q2k(const mat_t* m, size_t r0, size_t r1)
+{
+    double acc = 0.0;
+    for (size_t r = r0; r < r1; r++) {
+        const uint8_t* w = m->w + r * m->row_bytes;
+        const float* sc = m->scales + r * (m->K / 16);
+        for (size_t i = 0; i < m->K; i++) {
+            uint8_t b = w[i >> 2];
+            int q = (b >> ((i & 3) * 2)) & 0x03;
+            acc += (double)sc[i >> 4] * (double)(q - 2) * (double)m->act[i];
+        }
+    }
+    return acc;
+}
+

@@ -1,0 +1,23 @@
+﻿[
+    {
+        "tag":  "ngram_simple_n18",
+        "run":  1,
+        "tps":  6.803048839486235,
+        "predicted_n":  256,
+        "predicted_ms":  37630.187
+    },
+    {
+        "tag":  "ngram_simple_n18",
+        "run":  2,
+        "tps":  6.803212636457231,
+        "predicted_n":  256,
+        "predicted_ms":  37629.281
+    },
+    {
+        "tag":  "ngram_simple_n18",
+        "run":  3,
+        "tps":  6.795611266826172,
+        "predicted_n":  256,
+        "predicted_ms":  37671.372
+    }
+]

@@ -1,0 +1,29 @@
+﻿[
+    {
+        "tag":  "tune_mtp_n13tail",
+        "run":  1,
+        "tps":  12.446289520433282,
+        "draft_n":  197,
+        "draft_n_accepted":  156,
+        "predicted_n":  256,
+        "predicted_ms":  20568.379
+    },
+    {
+        "tag":  "tune_mtp_n13tail",
+        "run":  2,
+        "tps":  12.083338977731586,
+        "draft_n":  197,
+        "draft_n_accepted":  156,
+        "predicted_n":  256,
+        "predicted_ms":  21186.197
+    },
+    {
+        "tag":  "tune_mtp_n13tail",
+        "run":  3,
+        "tps":  12.095381151918744,
+        "draft_n":  197,
+        "draft_n_accepted":  156,
+        "predicted_n":  256,
+        "predicted_ms":  21165.104
+    }
+]

@@ -1,0 +1,27 @@
+{
+  "puzzle": "В ряд стоят четыре дома (дом 1, дом 2, дом 3, дом 4). В них живут четыре жильца: Анна, Борис, Вера и Глеб. Условия: 1. Анна живет левее Бориса. 2. Борис живет левее Веры. 3. Вера живет в доме 4. 4. Глеб живет не в доме 1.",
+  "pure_llm": {
+    "time_s": 11.296620599998278,
+    "tokens": 512,
+    "speed_tps": 51.23045322609493,
+    "output": "Let me solve this logic puzzle step by step.\n\nWe have four houses (1, 2, 3, 4) in a row, and four residents: Anna, Boris, Vera, Gleb.\n\nConditions:\n1. Anna lives to the left of Boris.\n2. Boris lives to the left of Vera.\n3. Vera lives in house 4.\n4. Gleb does not live in house 1.\n\nLet me reason step by step.\n\nFrom condition 3: Vera lives in house 4.\n\nFrom condition 2: Boris lives to the left of Vera. Since Vera is in house 4, Boris must be in house 1, 2, or 3.\n\nFrom condition 1: Anna lives to the left of Boris. So Anna is to the left of Boris.\n\nLet me think about the order. We have Anna < Boris < Vera (in terms of house positions).\n\nVera is in house 4.\nBoris is to the left of Vera, so Boris is in house 1, 2, or 3.\nAnna is to the left of Boris.\n\nLet's consider possible positions for Boris:\n- If Boris is in house 3, then Anna must be in house 1 or 2.\n- If Boris is in house 2, then Anna must be in house 1.\n- Boris cannot be in house 1 because Anna must be to the left of Boris, and there's no house to the left of house 1.\n\nSo Boris is in house 2 or 3.\n\nNow, Gleb is the fourth person. Gleb does not live in house 1 (condition 4).\n\nLet's enumerate:\n\nCase A: Boris in house 3.\nThen Anna is in house 1 or 2.\nVera is in house 4.\nGleb is the remaining one.\n- If Anna in house 1: then houses are Anna(1), Boris(3), Vera(4), so Gleb in house 2. Check condition 4: Gleb not in house 1. Gleb is in house 2. OK. This works!\n  Order: Anna(1), Gleb(2), Boris(3), Vera(4).\n- If Anna in house 2: then houses are Anna(2), Boris(3), Vera(4), so Gleb in house 1. But"
+  },
+  "neuro_symbolic": {
+    "total_time_s": 3.3242414000014833,
+    "spec_gen_time_s": 3.323813999999402,
+    "spec_tokens": 128,
+    "solver_time_us": 354.89999936544336,
+    "solution": {
+      "анна": "дом 1",
+      "борис": "дом 2",
+      "вера": "дом 4",
+      "глеб": "дом 3"
+    },
+    "status": "SAT"
+  },
+  "comparison": {
+    "speedup_ratio": 3.3982551928970133,
+    "tokens_saved": 384,
+    "tokens_saved_pct": 75.0
+  }
+}

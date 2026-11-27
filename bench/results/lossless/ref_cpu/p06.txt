@@ -1,0 +1,29 @@
+
+
+<think>
+The user wants me to translate a Russian sentence into English. Let me analyze the sentence:
+
+«Скорость чтения памяти ограничивает скорость генерации токенов».
+
+Breaking it down:
+- «Скорость чтения памяти» = "Memory read speed" or "The speed of reading memory"
+- «ограничивает» = "limits" or "restricts" or "constrains"
+- «скорость генерации токенов» = "token generation speed" or "the speed of token generation"
+
+This is a technical sentence, likely about LLM inference/computing. In the context of LLM inference, this is a common concept - memory bandwidth/read speed can be a bottleneck for token generation.
+
+Let me provide a good translation:
+
+"Memory read speed limits token generation speed."
+
+Or more naturally:
+"The speed of reading memory limits the speed of token generation."
+
+Or:
+"Memory read speed limits the rate of token generation."
+
+Let me think about the most natural technical phrasing. In ML/LLM contexts, people often say:
+- "Memory bandwidth limits token generation speed"
+- "Memory read speed limits the token generation rate"
+
+I'll provide

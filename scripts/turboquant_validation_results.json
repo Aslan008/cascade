@@ -1,0 +1,50 @@
+[
+  {
+    "name": "FP16 Baseline",
+    "bpw": 16.0,
+    "cos_sim": 1.0,
+    "logit_rmse": 0.0,
+    "attn_kl": 0.0,
+    "top1_match": 1.0
+  },
+  {
+    "name": "Q4_0 (llama.cpp standard)",
+    "bpw": 4.5,
+    "cos_sim": 0.9854596853256226,
+    "logit_rmse": 0.1384102063449594,
+    "attn_kl": 0.00889034485136373,
+    "top1_match": 0.75
+  },
+  {
+    "name": "Q2_0 Raw (No WHT rotation)",
+    "bpw": 2.25,
+    "cos_sim": 0.7794756889343262,
+    "logit_rmse": 0.9717501286704394,
+    "attn_kl": 0.333269522306127,
+    "top1_match": 0.25
+  },
+  {
+    "name": "Q2_0 + WHT (Rotated 2-bit)",
+    "bpw": 2.25,
+    "cos_sim": 0.808032258294241,
+    "logit_rmse": 0.8275306515532082,
+    "attn_kl": 0.3496640423718244,
+    "top1_match": 0.5
+  },
+  {
+    "name": "TBQ3 (WHT + 3-bit Lloyd-Max)",
+    "bpw": 3.125,
+    "cos_sim": 0.9845082248214005,
+    "logit_rmse": 0.18591365072471103,
+    "attn_kl": 0.01613262291323279,
+    "top1_match": 0.75
+  },
+  {
+    "name": "TBQ3-Prod (2-bit LM + 1-bit QJL)",
+    "bpw": 3.125,
+    "cos_sim": 0.9469430568674706,
+    "logit_rmse": 0.36636811711116546,
+    "attn_kl": 0.05020465624115827,
+    "top1_match": 0.5
+  }
+]

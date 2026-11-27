@@ -1,0 +1,28 @@
+{
+  "q2k": {
+    "model": "Qwen3.6-27B-turbo-imx.gguf",
+    "ngl": 0,
+    "threads": 20,
+    "reps": 3,
+    "elapsed_s": 187.0,
+    "raw_stdout": "",
+    "stderr_snippet": "ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):\n  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB\nload_backend: loaded CUDA backend from C:\\llama\\ggml-cuda.dll\nload_backend: loaded RPC backend from C:\\llama\\ggml-rpc.dll\nload_backend: loaded",
+    "pp512_tps": null,
+    "pp512_stddev": null,
+    "tg128_tps": null,
+    "tg128_stddev": null
+  },
+  "iq2xxs": {
+    "model": "Qwen3.6-27B-turbo-iq2xxs.gguf",
+    "ngl": 0,
+    "threads": 20,
+    "reps": 3,
+    "elapsed_s": 172.7,
+    "raw_stdout": "",
+    "stderr_snippet": "ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):\n  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB\nload_backend: loaded CUDA backend from C:\\llama\\ggml-cuda.dll\nload_backend: loaded RPC backend from C:\\llama\\ggml-rpc.dll\nload_backend: loaded",
+    "pp512_tps": null,
+    "pp512_stddev": null,
+    "tg128_tps": null,
+    "tg128_stddev": null
+  }
+}

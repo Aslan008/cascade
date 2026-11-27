@@ -1,0 +1,23 @@
+﻿[
+    {
+        "tag":  "turbo_imx_n18",
+        "run":  1,
+        "tps":  8.779296142565894,
+        "predicted_n":  256,
+        "predicted_ms":  29159.513
+    },
+    {
+        "tag":  "turbo_imx_n18",
+        "run":  2,
+        "tps":  8.764544350511658,
+        "predicted_n":  256,
+        "predicted_ms":  29208.592
+    },
+    {
+        "tag":  "turbo_imx_n18",
+        "run":  3,
+        "tps":  8.773309071478206,
+        "predicted_n":  256,
+        "predicted_ms":  29179.412
+    }
+]

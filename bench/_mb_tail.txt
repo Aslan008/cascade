@@ -1,0 +1,219 @@
+﻿/* ------------------------------------------------------- описание форматов */
+
+typedef struct {
+    const char* name;
+    double bits_per_weight;
+    int    has_scales;
+    double (*ref)(const mat_t*, size_t, size_t);
+    kernel_fn kern;
+} fmt_t;
+
+/* --------------------------------------------------------------- потоки */
+
+typedef struct {
+    const mat_t* m;
+    kernel_fn    fn;
+    size_t       rows;
+    int          work_stealing;
+    volatile LONG next_row;
+    int          n_threads_hint;
+    double       out;
+} job_t;
+
+typedef struct { job_t* job; int lp; int idx; } thread_arg_t;
+
+static DWORD WINAPI thread_main(LPVOID p)
+{
+    thread_arg_t* a = (thread_arg_t*)p;
+    job_t* j = a->job;
+    if (a->lp >= 0) SetThreadAffinityMask(GetCurrentThread(), (DWORD_PTR)1 << a->lp);
+
+    double acc = 0.0;
+    if (!j->work_stealing) {
+        /* статический равный кусок — так делает ggml */
+        size_t chunk = j->rows / (size_t)j->n_threads_hint;
+        size_t r0 = (size_t)a->idx * chunk;
+        size_t r1 = (a->idx == j->n_threads_hint - 1) ? j->rows : r0 + chunk;
+        acc = j->fn(j->m, r0, r1);
+    } else {
+        /* атомарный work-stealing: ядра разной мощности не ждут друг друга */
+        for (;;) {
+            LONG r = InterlockedIncrement(&j->next_row);
+            if ((size_t)r >= j->rows) break;
+            acc += j->fn(j->m, (size_t)r, (size_t)r + 1);
+        }
+    }
+    j->out += acc;
+    return 0;
+}
+
+/* ------------------------------------------------------------ подготовка */
+
+static void fill_mat(mat_t* m, const fmt_t* f, size_t rows, size_t mb)
+{
+    size_t K = m->K;
+    m->rows = rows;
+    m->row_bytes = (size_t)((double)K * f->bits_per_weight / 8.0 + 0.999);
+    size_t bytes = rows * m->row_bytes;
+    (void)mb;
+    m->w = (uint8_t*)xaligned(bytes, 64);
+    for (size_t i = 0; i < bytes; i++) m->w[i] = (uint8_t)(rng_next() & 0xFF);
+    if (f->has_scales) m->scales = (float*)xaligned(rows * (K / 16 + 1) * sizeof(float), 64);
+    if (f->has_scales) {
+        size_t n = rows * (K / 16 + 1);
+        for (size_t i = 0; i < n; i++) m->scales[i] = 0.01f + (float)(rng_next() % 64) / 1024.0f;
+    }
+    m->act = (int8_t*)xaligned(K, 64);
+    for (size_t i = 0; i < K; i++) m->act[i] = (int8_t)((int)(rng_next() % 255) - 127);
+}
+
+/* -------------------------------------------------------------- main */
+
+int main(int argc, char** argv)
+{
+    size_t K = 5120;          /* hidden Qwen3.8-27B */
+    size_t MB = 96;           /* равный трафик для всех форматов, >> L3 */
+    int    reps = 3;
+    int    verify = 1;
+    int    only_idx = -1;
+    int    thread_list[8] = { 1, 6, 12, 16, 20, 0, 0, 0 };
+    int    n_thread_list = 5;
+
+    for (int i = 1; i < argc; i++) {
+        if (!strcmp(argv[i], "--mb") && i + 1 < argc) MB = (size_t)atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--reps") && i + 1 < argc) reps = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--k") && i + 1 < argc) K = (size_t)atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--no-verify")) verify = 0;
+        else if (!strcmp(argv[i], "--kernel") && i + 1 < argc) only_idx = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--threads") && i + 1 < argc) {
+            n_thread_list = 0;
+            char* s = argv[++i];
+            char* tok = strtok(s, ",");
+            while (tok && n_thread_list < 8) { thread_list[n_thread_list++] = atoi(tok); tok = strtok(NULL, ","); }
+            if (n_thread_list == 0) { thread_list[0] = 1; n_thread_list = 1; }
+        }
+        else if (!strcmp(argv[i], "--topo")) {
+            topo_t t = detect_topo();
+            printf("logical=%d p_logical=%d e_logical=%d physical_cores=%d\n",
+                   t.logical, t.p_logical, t.e_logical, t.cores);
+            for (int lp = 0; lp < 32; lp++)
+                if (t.lp_class && t.lp_class[lp] >= 0)
+                    printf("  lp%d efficiency_class=%d (%s)\n", lp, t.lp_class[lp],
+                           t.lp_class[lp] > 0 ? "P" : "E");
+            return 0;
+        }
+    }
+
+    topo_t topo = detect_topo();
+
+    fmt_t fmts[] = {
+        /* stream: ровно 8 байт на вес = K*8 байт на строку, чтобы трафик совпал
+         * с другими форматами при равном target_MB. GMAC у него смысла не имеет. */
+        { "stream",   64.0, 0, NULL,        NULL },
+        { "q8",        8.0, 0, ref_q8,      NULL },
+        { "int4_vnni", 4.0, 0, ref_int4,    NULL },
+        { "int4_ggml", 4.0, 0, ref_int4,    NULL },
+        { "q4k_fma",   4.0, 1, ref_q4k,     NULL },
+        { "q2k_fma",   2.0, 1, ref_q2k,     NULL },
+    };
+    const int NF = (int)(sizeof(fmts) / sizeof(fmts[0]));
+#ifdef HAVE_AVX2
+    fmts[0].kern = kern_stream;
+    fmts[1].kern = kern_q8;
+    fmts[2].kern = kern_int4_vnni;
+    fmts[3].kern = kern_int4_ggml;
+    fmts[4].kern = kern_q4k_fma;
+    fmts[5].kern = kern_q2k_fma;
+#else
+    fprintf(stderr, "FATAL: собрано без AVX2 — сравнивать нечего. Нужен cl /arch:AVX2 или gcc -mavx2.\n");
+    return 3;
+#endif
+
+    printf("# microbench_unpack  K=%zu  target_MB=%zu  reps=%d  "
+           "logical=%d (P=%d E=%d, cores=%d)\n",
+           K, MB, reps, topo.logical, topo.p_logical, topo.e_logical, topo.cores);
+    printf("# сборка: %s%s\n",
+#if defined(HAVE_VNNI)
+           "AVX2+AVXVNNI",
+#else
+           "AVX2 (без VNNI — путь maddubs/madd)",
+#endif
+           "");
+    printf("kernel,threads,bytes,gmac,ms,gbs,gmacs,mac_per_byte\n");
+
+    /* --- самопроверка: каждое векторное ядро против скалярного эталона --- */
+    if (verify) {
+        size_t rows_v = 8;
+        for (int f = 0; f < NF; f++) {
+            /* stream — не арифметика, а зонд полосы: сверять его не с чем */
+            if (!fmts[f].ref) continue;
+            mat_t mv; memset(&mv, 0, sizeof(mv));
+            mv.K = K;
+            fill_mat(&mv, &fmts[f], rows_v, 0);
+            double a = fmts[f].kern ? fmts[f].kern(&mv, 0, rows_v) : 0.0;
+            double b = fmts[f].ref(&mv, 0, rows_v);
+            double denom = (b == 0.0) ? 1.0 : (b < 0 ? -b : b);
+            double rel = (a - b) / denom;
+            if (rel < 0) rel = -rel;
+            if (rel > 0.02) {
+                fprintf(stderr, "VERIFY FAIL %s: vector=%.6g scalar=%.6g rel=%.3f\n", fmts[f].name, a, b, rel);
+                return 4;
+            }
+            _aligned_free(mv.w); _aligned_free(mv.scales); _aligned_free(mv.act);
+        }
+        fprintf(stderr, "verify: OK (все ядра совпали со скалярным эталоном)\n");
+    }
+
+    for (int f = 0; f < NF; f++) {
+        if (only_idx >= 0 && f != only_idx) continue;
+        size_t row_bytes = (size_t)((double)K * fmts[f].bits_per_weight / 8.0 + 0.999);
+        if (fmts[f].bits_per_weight == 0.0) row_bytes = K * 8; /* stream: те же байты, что у q8 */
+        size_t target = MB * 1024ull * 1024ull;
+        size_t rows = target / row_bytes;
+        if (rows < 64) rows = 64;
+
+        for (int t = 0; t < n_thread_list; t++) {
+            int nthreads = thread_list[t];
+            if (nthreads <= 0) nthreads = topo.logical ? topo.logical : 8;
+            if (nthreads > 32) nthreads = 32;
+
+            double best_ms = 1e9;
+            size_t bytes = 0, gmac = 0;
+            for (int rep = 0; rep < reps; rep++) {
+                mat_t m; memset(&m, 0, sizeof(m));
+                m.K = K;
+                fill_mat(&m, &fmts[f], rows, MB);
+                bytes = rows * m.row_bytes;
+                gmac = rows * K;
+
+                job_t job; memset(&job, 0, sizeof(job));
+                job.m = &m; job.fn = fmts[f].kern; job.rows = rows;
+                job.work_stealing = 1;
+                job.n_threads_hint = nthreads;
+                job.next_row = -1;
+
+                HANDLE th[32]; thread_arg_t args[32];
+                double t0 = qpc_ms();
+                size_t per = (rows + (size_t)nthreads - 1) / (size_t)nthreads;
+                for (int i = 0; i < nthreads; i++) {
+                    args[i].job = &job; args[i].idx = i; args[i].lp = -1;
+                    (void)per;
+                    th[i] = CreateThread(NULL, 0, thread_main, &args[i], 0, NULL);
+                }
+                WaitForMultipleObjects((DWORD)nthreads, th, TRUE, INFINITE);
+                double dt = qpc_ms() - t0;
+                for (int i = 0; i < nthreads; i++) CloseHandle(th[i]);
+                g_sink += (uint64_t)(int64_t)job.out;
+
+                _aligned_free(m.w); _aligned_free(m.scales); _aligned_free(m.act);
+                if (dt < best_ms) best_ms = dt;
+            }
+            double gbs = (double)bytes / (best_ms / 1000.0) / 1e9;
+            double gmacs = (double)gmac / (best_ms / 1000.0) / 1e9;
+            printf("%s,%d,%zu,%zu,%.3f,%.2f,%.2f,%.2f\n",
+                   fmts[f].name, nthreads, bytes, gmac, best_ms, gbs, gmacs,
+                   fmts[f].bits_per_weight > 0 ? (8.0 / fmts[f].bits_per_weight) : 1.0);
+        }
+    }
+    return 0;
+}

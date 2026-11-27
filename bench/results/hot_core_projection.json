@@ -1,0 +1,42 @@
+[
+  {
+    "scenario": "\u0411\u0430\u0437\u043b\u0430\u0439\u043d (100% \u043d\u0435\u0439\u0440\u043e\u043d\u043e\u0432)",
+    "inter_size": 17408,
+    "cos_sim": 1.0,
+    "cpu_ffn_mb": 1468.8000000000002,
+    "saved_mb": 0.0,
+    "new_gpu_layers": 47,
+    "remaining_cpu_layers": 18,
+    "projected_tps": 10.309278350515465
+  },
+  {
+    "scenario": "\u041c\u044f\u0433\u043a\u0438\u0439 Hot-Core (70% \u043d\u0435\u0439\u0440\u043e\u043d\u043e\u0432)",
+    "inter_size": 12185,
+    "cos_sim": 0.9995,
+    "cpu_ffn_mb": 1028.109375,
+    "saved_mb": 440.6906250000002,
+    "new_gpu_layers": 52,
+    "remaining_cpu_layers": 13,
+    "projected_tps": 15.073202762150553
+  },
+  {
+    "scenario": "\u0421\u0431\u0430\u043b\u0430\u043d\u0441\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0439 (50% \u043d\u0435\u0439\u0440\u043e\u043d\u043e\u0432)",
+    "inter_size": 8704,
+    "cos_sim": 0.9965,
+    "cpu_ffn_mb": 734.4000000000001,
+    "saved_mb": 734.4000000000001,
+    "new_gpu_layers": 56,
+    "remaining_cpu_layers": 9,
+    "projected_tps": 19.801980198019802
+  },
+  {
+    "scenario": "\u0410\u0433\u0440\u0435\u0441\u0441\u0438\u0432\u043d\u044b\u0439 (35% \u043d\u0435\u0439\u0440\u043e\u043d\u043e\u0432)",
+    "inter_size": 6092,
+    "cos_sim": 0.985,
+    "cpu_ffn_mb": 514.0125,
+    "saved_mb": 954.7875000000001,
+    "new_gpu_layers": 58,
+    "remaining_cpu_layers": 7,
+    "projected_tps": 23.021433890668174
+  }
+]

@@ -1,0 +1,29 @@
+﻿[
+    {
+        "tag":  "turbo_ctxcp1_n18",
+        "run":  1,
+        "tps":  12.579620768659055,
+        "draft_n":  198,
+        "draft_n_accepted":  155,
+        "predicted_n":  256,
+        "predicted_ms":  20350.375
+    },
+    {
+        "tag":  "turbo_ctxcp1_n18",
+        "run":  2,
+        "tps":  12.899381998670558,
+        "draft_n":  198,
+        "draft_n_accepted":  155,
+        "predicted_n":  256,
+        "predicted_ms":  19845.912
+    },
+    {
+        "tag":  "turbo_ctxcp1_n18",
+        "run":  3,
+        "tps":  13.868034170402819,
+        "draft_n":  198,
+        "draft_n_accepted":  155,
+        "predicted_n":  256,
+        "predicted_ms":  18459.718
+    }
+]

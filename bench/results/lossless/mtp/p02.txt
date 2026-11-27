@@ -1,0 +1,32 @@
+
+
+<think>
+
+</think>
+
+```javascript
+function flattenArray(arr) {
+    if (!Array.isArray(arr)) {
+        return [];
+    }
+
+    const result = [];
+    const stack = [...arr];
+
+    while (stack.length > 0) {
+        const item = stack.pop();
+
+        if (Array.isArray(item)) {
+            // Push elements in reverse order to maintain original order
+            for (let i = item.length - 1; i >= 0; i--) {
+                stack.push(item[i]);
+            }
+        } else {
+            result.push(item);
+        }
+    }
+
+    // Reverse the result to restore original order
+    return result.reverse();
+}
+```

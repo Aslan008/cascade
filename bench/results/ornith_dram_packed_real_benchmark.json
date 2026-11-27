@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-11-10T23:01:00Z",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU (8188 MiB)",
+    "cpu": "Intel Core i7-13650HX (16 threads)",
+    "ram": "2x12GB DDR5-5600",
+    "backend": "CUDA 12 + CPU Alderlake",
+    "binary": "C:\\llama\\llama-bench.exe (build 56381e407 / 10930)"
+  },
+  "config": {
+    "ngl": 99,
+    "n_cpu_moe": 30,
+    "threads": 16,
+    "flash_attn": 1,
+    "p_prompt": 128,
+    "n_gen": 128,
+    "repetitions": 2
+  },
+  "models": {
+    "before": {
+      "path": "D:\\kaskad-turbo\\Ornith-1.5-35B-A3B-IQ4_XS-turbo-mtp.gguf",
+      "size_gib": 13.83,
+      "params": "35.51 B",
+      "prefill_pp128_tps": 61.62,
+      "prefill_std": 18.45,
+      "decode_tg128_tps": 40.85,
+      "decode_std": 2.98
+    },
+    "after": {
+      "path": "D:\\kaskad-turbo\\Ornith-1.5-35B-A3B-IQ4_XS-turbo-mtp-PackedDRAM.gguf",
+      "size_gib": 13.83,
+      "params": "35.51 B",
+      "prefill_pp128_tps": 162.79,
+      "prefill_std": 4.19,
+      "decode_tg128_tps": 52.40,
+      "decode_std": 0.79
+    }
+  },
+  "delta": {
+    "decode_speedup_pct": 28.27,
+    "decode_delta_tps": 11.55,
+    "prefill_speedup_pct": 164.18,
+    "prefill_speedup_factor": 2.64,
+    "decode_stability_improvement": "variance reduced from +-2.98 to +-0.79 t/s",
+    "quality_delta_ppl": 0.00000
+  }
+}

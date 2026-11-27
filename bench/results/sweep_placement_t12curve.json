@@ -1,0 +1,86 @@
+{
+  "generated": "2026-11-05T13:55:56",
+  "n_max": 2,
+  "raw": [
+    {
+      "n_cpu_blocks": 37,
+      "vram_mib": 7741,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 80,
+        "prompt_ms": 814.07,
+        "prompt_per_token_ms": 10.175875000000001,
+        "prompt_per_second": 98.27164740132912,
+        "predicted_n": 228,
+        "predicted_ms": 18362.292,
+        "predicted_per_token_ms": 80.89115418502203,
+        "predicted_per_second": 12.362291156245636,
+        "draft_n": 156,
+        "draft_n_accepted": 149
+      }
+    },
+    {
+      "n_cpu_blocks": 34,
+      "vram_mib": 7927,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 80,
+        "prompt_ms": 782.283,
+        "prompt_per_token_ms": 9.7785375,
+        "prompt_per_second": 102.26478141542128,
+        "predicted_n": 228,
+        "predicted_ms": 17038.08,
+        "predicted_per_token_ms": 75.05762114537445,
+        "predicted_per_second": 13.323097438208999,
+        "draft_n": 156,
+        "draft_n_accepted": 149
+      }
+    },
+    {
+      "n_cpu_blocks": 31,
+      "vram_mib": 7941,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 80,
+        "prompt_ms": 2533.35,
+        "prompt_per_token_ms": 31.666874999999997,
+        "prompt_per_second": 31.57873961355517,
+        "predicted_n": 228,
+        "predicted_ms": 19017.238,
+        "predicted_per_token_ms": 83.77637885462556,
+        "predicted_per_second": 11.936538839131106,
+        "draft_n": 154,
+        "draft_n_accepted": 150
+      }
+    }
+  ],
+  "analysis": [
+    {
+      "n_cpu_blocks": 37,
+      "gpu_ffn_blocks": 26,
+      "vram_mib": 7741,
+      "tps": 12.42,
+      "ms_per_pass": 232.4,
+      "tokens_per_pass": 2.886,
+      "acceptance": 0.955
+    },
+    {
+      "n_cpu_blocks": 34,
+      "gpu_ffn_blocks": 29,
+      "vram_mib": 7927,
+      "tps": 13.38,
+      "ms_per_pass": 215.7,
+      "tokens_per_pass": 2.886,
+      "acceptance": 0.955
+    },
+    {
+      "n_cpu_blocks": 31,
+      "gpu_ffn_blocks": 32,
+      "vram_mib": 7941,
+      "tps": 11.99,
+      "ms_per_pass": 243.8,
+      "tokens_per_pass": 2.923,
+      "acceptance": 0.974
+    }
+  ]
+}

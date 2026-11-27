@@ -1,0 +1,15 @@
+{
+  "n_predict": 256,
+  "prompts": 10,
+  "spec14_base_vs_spec14": {
+    "identical": 5,
+    "total": 10,
+    "mismatched_prompts": [
+      3,
+      5,
+      8,
+      9,
+      10
+    ]
+  }
+}

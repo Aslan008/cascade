@@ -1,0 +1,206 @@
+{
+  "generated": "phase 0.4, 2026-06-11",
+  "hardware": "RTX 4060 Laptop 8GB + i7-13650HX + 2x12GB DDR5-5600, Windows, llama.cpp b9590 cu12",
+  "model_decode": {
+    "formula": "t_tok_ms = cpu_bytes_GB / BW_ram_eff * 1000 + gpu_bytes_GB / BW_vram_eff * 1000 + c0_ms",
+    "BW_ram_eff_GBs": 45.31,
+    "BW_vram_eff_GBs": 155.49,
+    "c0_ms": 2.42,
+    "fit_points": [
+      {
+        "label": "B1 cpu-only",
+        "fact_tps": 3.956,
+        "pred_tps": 3.804,
+        "err_pct": -3.9
+      },
+      {
+        "label": "B3 split N=0",
+        "fact_tps": 4.66,
+        "pred_tps": 5.173,
+        "err_pct": 11.0
+      },
+      {
+        "label": "B4 split N=8",
+        "fact_tps": 4.9,
+        "pred_tps": 5.588,
+        "err_pct": 14.0
+      },
+      {
+        "label": "B4 split N=14",
+        "fact_tps": 6.28,
+        "pred_tps": 5.946,
+        "err_pct": -5.3
+      },
+      {
+        "label": "B4 split N=16",
+        "fact_tps": 6.56,
+        "pred_tps": 6.076,
+        "err_pct": -7.4
+      },
+      {
+        "label": "B4 split N=18",
+        "fact_tps": 6.86,
+        "pred_tps": 6.212,
+        "err_pct": -9.4
+      },
+      {
+        "label": "B2 naive ngl=12",
+        "fact_tps": 3.451,
+        "pred_tps": 4.322,
+        "err_pct": 25.3
+      },
+      {
+        "label": "B2 naive ngl=18",
+        "fact_tps": 3.787,
+        "pred_tps": 4.639,
+        "err_pct": 22.5
+      },
+      {
+        "label": "B2 naive ngl=24",
+        "fact_tps": 4.152,
+        "pred_tps": 5.005,
+        "err_pct": 20.5
+      }
+    ],
+    "notes": [
+      "token_embd excluded from resident bytes (row lookup only)",
+      "B2 naive points are holdout: same constants, different execution pattern",
+      "naive layer offload needs extra constant c0_naive_extra_ms on top of the model"
+    ],
+    "c0_naive_extra_ms": 49.32,
+    "naive_corrected": [
+      {
+        "label": "B2 naive ngl=12",
+        "fact_tps": 3.451,
+        "pred_tps": 3.563,
+        "err_pct": 3.2
+      },
+      {
+        "label": "B2 naive ngl=18",
+        "fact_tps": 3.787,
+        "pred_tps": 3.775,
+        "err_pct": -0.3
+      },
+      {
+        "label": "B2 naive ngl=24",
+        "fact_tps": 4.152,
+        "pred_tps": 4.014,
+        "err_pct": -3.3
+      }
+    ]
+  },
+  "prefill": {
+    "cpu_only_t20_tps": 11.19,
+    "naive_ngl24_pp512_tps": 275.1,
+    "split_N14_ctx8192_pp22_tps": 18.6,
+    "note": "long-prompt prefill is GPU-stream bound (B2); short 22-token prompts amortize poorly"
+  },
+  "threads_opt": 12,
+  "quant_cpu_bw_factor": {
+    "comment": "Relative CPU GEMV bandwidth vs the calibrated Q3_K_S baseline (1.0). IQ-quants use more complex dequant kernels on CPU.",
+    "Q3_K_S": 1.0,
+    "Q3_K_M": 1.0,
+    "Q3_K_L": 1.0,
+    "Q4_K_M": 0.95,
+    "Q4_K_S": 0.95,
+    "IQ4_XS": 0.7,
+    "IQ4_NL": 0.72,
+    "IQ3_XS": 0.65,
+    "IQ3_XXS": 0.6,
+    "IQ2_XS": 0.55,
+    "IQ2_XXS": 0.5,
+    "Q2_K": 0.85,
+    "Q2_K_S": 0.85
+  },
+  "moe_route_overhead_ms": 2.0,
+  "vram_budget": {
+    "comment": "all values in MiB (2^20); weights converted from bytes accordingly",
+    "resident_weights_gpu_N0_mib": 4242,
+    "ffn_block_mib": 109.57,
+    "kv_plus_compute_ctx4096_mib": 941,
+    "kv_plus_compute_ctx8192_mib": 1064,
+    "draft_full_vram_extra_mib": 1190,
+    "runtime_pool_reserve_mib": 900,
+    "observed_oom": {
+      "N=20 ctx8192": "runtime VMM pool grow OOM at first token (headroom 663 MiB)",
+      "N=23 ctx8192": "load-time OOM (573 MiB compute buffer)",
+      "N=16 + draft ctx4096": "load-time OOM (77 MiB rs cache)"
+    },
+    "stable_headroom": {
+      "N=18 ctx8192": 910
+    },
+    "max_stable": {
+      "no_draft_ctx8192": 18,
+      "with_draft_ctx4096": 14
+    }
+  },
+  "speculative": {
+    "stack": "llama-server --spec-type draft-simple, recurrent draft uses checkpoints",
+    "base_tps_same_config": 6.25,
+    "optimal_n_max": 2,
+    "points": [
+      {
+        "n_max": 2,
+        "tps": 6.62,
+        "speedup_vs_base": 1.059,
+        "acceptance_rate": 0.866,
+        "avg_accepted_run": 1.695,
+        "drafted_per_round": 1.958,
+        "t_round_ms": 407.1
+      },
+      {
+        "n_max": 4,
+        "tps": 5.58,
+        "speedup_vs_base": 0.893,
+        "acceptance_rate": 0.632,
+        "avg_accepted_run": 2.459,
+        "drafted_per_round": 3.892,
+        "t_round_ms": 620.0
+      },
+      {
+        "n_max": 6,
+        "tps": 4.89,
+        "speedup_vs_base": 0.782,
+        "acceptance_rate": 0.478,
+        "avg_accepted_run": 2.765,
+        "drafted_per_round": 5.779,
+        "t_round_ms": 769.9
+      },
+      {
+        "n_max": 8,
+        "tps": 4.26,
+        "speedup_vs_base": 0.682,
+        "acceptance_rate": 0.374,
+        "avg_accepted_run": 2.879,
+        "drafted_per_round": 7.697,
+        "t_round_ms": 910.5
+      },
+      {
+        "n_max": 12,
+        "tps": 3.63,
+        "speedup_vs_base": 0.581,
+        "acceptance_rate": 0.266,
+        "avg_accepted_run": 3.0,
+        "drafted_per_round": 11.297,
+        "t_round_ms": 1101.9
+      }
+    ],
+    "t_round_ms_model": {
+      "alpha_per_draft_token": 73.22,
+      "beta_const": 313.46
+    },
+    "note": "qwen35 draft is recurrent: per-draft-token checkpointing makes drafting expensive; speedup only x1.06 at n_max=2 despite 87% acceptance"
+  },
+  "best_known_configs": {
+    "max_decode": {
+      "tps": 9.91,
+      "cmd": "llama-server -m Qwen3.6-27B-turbo-imx.gguf -ngl 99 -ot 'blk\\.([0-9]|[1-3][0-7])\\.ffn_(up|gate|down)=CPU' -fa on -c 4096 -np 1 -ctk q8_0 -ctv q8_0 -t 12",
+      "notes": "non-MTP, FFN 0-37 CPU, t=12 P-cores+HT. MTP is a regression (7.52 tok/s)."
+    },
+    "with_speculative": {
+      "tps": 6.62,
+      "cmd": "llama-server --spec-type draft-simple --spec-draft-n-max 2 --spec-draft-n-min 1 -ngl 99 -ngld 99 -ot 'blk\\.([0-9]|[1-3][0-9]|4[0-9])\\.ffn_(up|gate|down)=CPU' -fa on -c 4096 -ctk q8_0 -ctv q8_0 -t 20",
+      "notes": "legacy phase-0 config; speculative decoding is a regression with CPU FFN offload"
+    }
+  }
+}

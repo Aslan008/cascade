@@ -1,0 +1,29 @@
+﻿[
+    {
+        "n_max":  6,
+        "run":  1,
+        "tps":  4.9389388952164754,
+        "draft_n":  393,
+        "draft_acc":  188,
+        "predicted_n":  256,
+        "predicted_ms":  51832.996
+    },
+    {
+        "n_max":  6,
+        "run":  2,
+        "tps":  4.888037869615141,
+        "draft_n":  393,
+        "draft_acc":  188,
+        "predicted_n":  256,
+        "predicted_ms":  52372.753
+    },
+    {
+        "n_max":  6,
+        "run":  3,
+        "tps":  4.837231688583861,
+        "draft_n":  393,
+        "draft_acc":  188,
+        "predicted_n":  256,
+        "predicted_ms":  52922.832
+    }
+]

@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Pure GPU (no spec)",
+    "avg_tps": 28.57,
+    "std_tps": 0.0,
+    "gpu_util": 100.0,
+    "phantom_hit_rate": 0,
+    "avg_cycles": 1000,
+    "avg_toks_per_cycle": 1.0,
+    "surge": false,
+    "adaptive": false
+  },
+  {
+    "name": "Sequential DSpark (n_max=2, p=0.85)",
+    "avg_tps": 47.52,
+    "std_tps": 0.62,
+    "gpu_util": 72.2,
+    "phantom_hit_rate": 0,
+    "avg_cycles": 390.1,
+    "avg_toks_per_cycle": 2.57,
+    "surge": false,
+    "adaptive": false
+  },
+  {
+    "name": "Sequential DSpark (n_max=2, p=0.80)",
+    "avg_tps": 45.3,
+    "std_tps": 0.77,
+    "gpu_util": 72.2,
+    "phantom_hit_rate": 0,
+    "avg_cycles": 409.2,
+    "avg_toks_per_cycle": 2.45,
+    "surge": false,
+    "adaptive": false
+  },
+  {
+    "name": "Sequential DSpark (n_max=2, p=0.90)",
+    "avg_tps": 50.12,
+    "std_tps": 0.64,
+    "gpu_util": 72.2,
+    "phantom_hit_rate": 0,
+    "avg_cycles": 369.9,
+    "avg_toks_per_cycle": 2.71,
+    "surge": false,
+    "adaptive": false
+  },
+  {
+    "name": "SurgeSpec (n_max=2, p=0.85)",
+    "avg_tps": 56.49,
+    "std_tps": 1.15,
+    "gpu_util": 85.7,
+    "phantom_hit_rate": 71.9,
+    "avg_cycles": 389.6,
+    "avg_toks_per_cycle": 2.57,
+    "surge": true,
+    "adaptive": false
+  },
+  {
+    "name": "SurgeSpec (n_max=2, p=0.80)",
+    "avg_tps": 52.07,
+    "std_tps": 1.4,
+    "gpu_util": 83.2,
+    "phantom_hit_rate": 63.7,
+    "avg_cycles": 410.4,
+    "avg_toks_per_cycle": 2.44,
+    "surge": true,
+    "adaptive": false
+  },
+  {
+    "name": "SurgeSpec (n_max=2, p=0.90)",
+    "avg_tps": 61.78,
+    "std_tps": 1.32,
+    "gpu_util": 89.0,
+    "phantom_hit_rate": 80.6,
+    "avg_cycles": 369.9,
+    "avg_toks_per_cycle": 2.71,
+    "surge": true,
+    "adaptive": false
+  },
+  {
+    "name": "SurgeSpec+Adaptive (n_max=2, p=0.85)",
+    "avg_tps": 56.47,
+    "std_tps": 1.68,
+    "gpu_util": 84.9,
+    "phantom_hit_rate": 70.5,
+    "avg_cycles": 384.8,
+    "avg_toks_per_cycle": 2.6,
+    "surge": true,
+    "adaptive": true
+  },
+  {
+    "name": "SurgeSpec+Adaptive (n_max=2, p=0.90)",
+    "avg_tps": 64.95,
+    "std_tps": 2.49,
+    "gpu_util": 88.0,
+    "phantom_hit_rate": 77.9,
+    "avg_cycles": 343,
+    "avg_toks_per_cycle": 2.92,
+    "surge": true,
+    "adaptive": true
+  }
+]

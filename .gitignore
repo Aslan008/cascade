@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+.venv/
+venv/
+
+# Build & native binaries
+llama.cpp/
+build/
+*.obj
+*.o
+*.exe
+*.dll
+*.so
+*.dylib
+*.lib
+*.pdb
+
+# Models & large weights
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Logs & temporary artifacts
+*.log
+.aider*
+scratch/
+exports/
+reports/
+
+# IDE & OS
+.vscode/
+*.code-workspace
+.DS_Store
+Thumbs.db

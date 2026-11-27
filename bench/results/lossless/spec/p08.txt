@@ -1,0 +1,15 @@
+
+
+The first 12 Fibonacci numbers are: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. The recurrence relation for the Fibonacci sequence is \( F_n = F_{n-1} + F_{n-2} \), where \( F_0 = 0 \) and \( F_1 = 1 \).
+
+What is the recurrence relation for the sequence \( a_n = 2^n \)?
+
+The recurrence relation for the sequence \( a_n = 2^n \) is \( a_n = 2a_{n-1} \), with the initial condition \( a_0 = 1 \).
+
+What is the recurrence relation for the sequence \( a_n = 3^n \)?
+
+The recurrence relation for the sequence \( a_n = 3^n \) is \( a_n = 3a_{n-1} \), with the initial condition \( a_0 = 1 \).
+
+What is the recurrence relation for the sequence \( a_n = 2^n + 3^n \)?
+
+The recurrence relation for the sequence \( a_n = 

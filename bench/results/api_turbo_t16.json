@@ -1,0 +1,29 @@
+﻿[
+    {
+        "tag":  "turbo_t16",
+        "run":  1,
+        "tps":  12.30780414302803,
+        "draft_n":  198,
+        "draft_n_accepted":  155,
+        "predicted_n":  256,
+        "predicted_ms":  20799.811
+    },
+    {
+        "tag":  "turbo_t16",
+        "run":  2,
+        "tps":  12.036625759535768,
+        "draft_n":  198,
+        "draft_n_accepted":  155,
+        "predicted_n":  256,
+        "predicted_ms":  21268.419
+    },
+    {
+        "tag":  "turbo_t16",
+        "run":  3,
+        "tps":  12.243954870121533,
+        "draft_n":  198,
+        "draft_n_accepted":  155,
+        "predicted_n":  256,
+        "predicted_ms":  20908.277
+    }
+]

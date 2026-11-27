@@ -1,0 +1,47 @@
+{
+  "model_path": "D:\\kaskad-turbo\\Qwen3.8-27B-Q3_K_S-turbo-q2_k-CodeRuEn.gguf",
+  "arch": "qwen35",
+  "hidden_size": 5120,
+  "intermediate_size": 17408,
+  "layers_profiled": 4,
+  "total_tokens_evaluated": 1024,
+  "per_layer": {
+    "0": {
+      "energy_90_pct_neurons": 20.596507352941174,
+      "energy_95_pct_neurons": 30.227539062499996,
+      "hot_neurons_pct": 0.0,
+      "warm_neurons_pct": 0.44806985294117646,
+      "cold_neurons_pct": 99.55193014705883,
+      "dead_neurons_pct": 0.0
+    },
+    "1": {
+      "energy_90_pct_neurons": 20.596507352941174,
+      "energy_95_pct_neurons": 30.227539062499996,
+      "hot_neurons_pct": 0.040211397058823525,
+      "warm_neurons_pct": 0.9708180147058824,
+      "cold_neurons_pct": 98.98897058823529,
+      "dead_neurons_pct": 0.0
+    },
+    "2": {
+      "energy_90_pct_neurons": 20.596507352941174,
+      "energy_95_pct_neurons": 30.227539062499996,
+      "hot_neurons_pct": 0.005744485294117647,
+      "warm_neurons_pct": 0.5801930147058824,
+      "cold_neurons_pct": 99.4140625,
+      "dead_neurons_pct": 0.0
+    },
+    "3": {
+      "energy_90_pct_neurons": 20.596507352941174,
+      "energy_95_pct_neurons": 30.227539062499996,
+      "hot_neurons_pct": 0.08042279411764705,
+      "warm_neurons_pct": 92.83662683823529,
+      "cold_neurons_pct": 7.082950367647059,
+      "dead_neurons_pct": 0.0
+    }
+  },
+  "overall": {
+    "mean_neurons_for_90pct_energy": 17.000100528492645,
+    "mean_neurons_for_95pct_energy": 26.257568359375,
+    "mean_cosine_sim_at_top20pct": 0.9732172030210494
+  }
+}

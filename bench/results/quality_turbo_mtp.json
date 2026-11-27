@@ -1,0 +1,53 @@
+{
+  "label": "turbo_mtp",
+  "results": [
+    {
+      "id": "reasoning",
+      "prompt": "If a train leaves Moscow at 3 PM traveling at 120 km/h, and another train leaves Saint Petersburg at 3:30 PM traveling at 90 km/h toward Moscow (distance 650 km), at what time will they meet? Think step by step.",
+      "text": "\n\n<think>\nLet me work through this problem step by step.\n\nTrain A leaves Moscow at 3 PM traveling at 120 km/h toward Saint Petersburg.\nTrain B leaves Saint Petersburg at 3:30 PM traveling at 90 km/h toward Moscow.\nDistance between Moscow and Saint Petersburg = 650 km.\n\nLet me set up the problem. Let t be the time in hours after 3 PM.\n\nTrain A's position from Moscow at time t (hours after 3 PM):\n- Position_A = 120 × t\n\nTrain B leaves at 3:30 PM, which is 0.5 hours after 3 PM.\nTrain B's position from Moscow at time t:\n- Train B has traveled for (t - 0.5) hours when t > 0.5\n- Position of Train B from Moscow = 650 - 90 × (t - 0.5)\n\nThey meet when Position_A = Position_B:\n120t = 650 - 90(t - 0.5)\n120t = 650 - 90t + 45\n120t + 90t = 650 + 45\n210t = 695\nt = 695/210\nt = 3.3",
+      "tokens": 300,
+      "elapsed": 7.13,
+      "tps": 42.05
+    },
+    {
+      "id": "coding",
+      "prompt": "Write a Python function that takes a list of integers and returns the longest increasing subsequence. Include type hints and a docstring.",
+      "text": "\n\n<think>\nThe user wants a Python function that finds the longest increasing subsequence (LIS) of a list of integers. Let me think about this carefully.\n\nThe Longest Increasing Subsequence problem: Given a list of integers, find the longest subsequence (not necessarily contiguous) that is strictly increasing.\n\nLet me think about the approach. There are two common approaches:\n\n1. **Dynamic Programming O(n²)**: For each element, compute the LIS ending at that element.\n\n2. **Binary Search O(n log n)**: Use a more efficient approach with patience sorting.\n\nLet me write a clean, well-documented function. I'll go with the O(n log n) approach since it's more efficient, but I should also consider that the O(n²) DP approach is simpler to understand and reconstruct the actual subsequence.\n\nActually, let me think about what's most useful. The user wants the actual subsequence returned, not just its length. So I need to reconstruct the subsequence.\n\nLet me write the O(n log n) approach with reconstruction. This is the more elegant and efficient solution.\n\nLet me think about the algorithm:\n\nFor the O(n log n) approach:\n- We maintain an array `tails` where `tails[i]` is the smallest tail of all increasing subsequences of length `i+1`.\n- We also maintain a `prev` array to reconstruct the actual subsequence.\n- For each number, we binary search for its position in `tails`.\n- We update `tails` and record the predecessor.\n\nLet me write this carefully.\n\n```python\nimport bisect\nfrom typing import List\n\n\ndef longest_increasing",
+      "tokens": 350,
+      "elapsed": 6.53,
+      "tps": 53.59
+    },
+    {
+      "id": "creative",
+      "prompt": "Write a short poem about a lighthouse keeper who discovers that the sea can speak. 4 stanzas, rhyming.",
+      "text": "\n\n<think>\nThe user wants a short poem about a lighthouse keeper who discovers the sea can speak. Requirements:\n- 4 stanzas\n- Rhyming\n\nLet me craft a poem with a clear rhyme scheme. I'll use ABAB or AABB. Let me go with ABAB for a flowing feel, or maybe AABB for simplicity. Let me think about the narrative arc:\n\nStanza 1: Introduce the lighthouse keeper, solitude\nStanza 2: The night, the sea, listening\nStanza 3: The discovery that the sea speaks\nStanza 4: The message/what the sea says, resolution\n\nLet me write it with care, making it evocative and rhyming well.\n\nLet me draft:\n\nStanza 1:\nEach night the keeper climbs the spiral stair,\nto trim the lamp above the crashing foam,\nand watch the black water and hear it roar—\na lonely man who calls the dark his home.\n\nHmm, let me check rhyme: stair/roar (A), foam/home (B). ABAB works.\n\nStanza 2:\nBut one cold evening, when the storm had passed,\nhe knelt beside the surf at fading light,\nand caught a murmur drifting through the mist—\na voice that rose and settled in the night.\n\nRhyme: passed/mist (A), light/night (B). ABAB.\n\n",
+      "tokens": 300,
+      "elapsed": 6.54,
+      "tps": 45.86
+    },
+    {
+      "id": "factual",
+      "prompt": "Explain the difference between nuclear fusion and nuclear fission. Include where each occurs naturally and the energy output comparison.",
+      "text": "\n\n<think>\nThe user is asking me to explain the difference between nuclear fusion and nuclear fission. This is a science/physics question. Let me think about what I know and provide a clear, comprehensive explanation.\n\nLet me organize my knowledge on this topic:\n\n**Nuclear Fission:**\n- Splitting of heavy atomic nuclei into lighter ones\n- Example: Uranium-235 or Plutonium-239 being split by a neutron\n- Releases energy because the products have less mass than the reactants (mass defect → energy via E=mc²)\n- Occurs naturally: Some heavy elements undergo spontaneous fission (e.g., uranium, thorium), but this is rare. Natural nuclear fission reactors are known to have occurred naturally at Oklo, Gabon about 2 billion years ago.\n- Used in nuclear power plants and atomic bombs\n- Chain reactions possible\n\n**Nuclear Fusion:**\n- Combining light atomic nuclei into heavier ones\n- Example: Hydrogen isotopes (deuterium, tritium) fusing into helium\n- Releases even more energy per unit mass than fission\n- Occurs naturally: In stars (including our Sun), where gravity and extreme pressure/temperature enable fusion. Also in hydrogen bombs.\n- Requires extremely high temperatures (millions of degrees) to overcome electrostatic repulsion\n- Not yet commercially viable for power generation (still in research - ITER, etc.)\n\n**",
+      "tokens": 300,
+      "elapsed": 5.55,
+      "tps": 54.1
+    },
+    {
+      "id": "math",
+      "prompt": "Solve: find all real solutions to x^4 - 5x^2 + 6 = 0. Show your work.",
+      "text": "\n\n<think>\nWe need to solve the quartic equation x^4 - 5x^2 + 6 = 0.\n\nThis is a quadratic in disguise. Let me substitute u = x^2.\n\nThen x^4 = u^2, so the equation becomes:\nu^2 - 5u + 6 = 0\n\nFactor this quadratic:\nu^2 - 5u + 6 = (u - 2)(u - 3) = 0\n\nSo u = 2 or u = 3.\n\nSince u = x^2:\nx^2 = 2 → x = ±√2\nx^2 = 3 → x = ±√3\n\nSo the real solutions are x = √2, -√2, √3, -√3.\n\nLet me verify:\nFor x = √2: x^2 = 2, x^4 = 4. 4 - 5(2) + 6 = 4 - 10 + 6 = 0. ✓\nFor x = √3: x^2 = 3, x^4 = 9. ",
+      "tokens": 250,
+      "elapsed": 4.86,
+      "tps": 51.45
+    },
+    {
+      "id": "instruction",
+      "prompt": "Give me 3 practical tips for improving sleep quality, each with a brief explanation of why it works.",
+      "text": "\n\n<think>\nThe user is asking for 3 practical tips for improving sleep quality, each with a brief explanation of why it works. This is a straightforward health/wellness question. Let me think about what actually works based on sleep science.\n\nLet me consider evidence-based sleep tips:\n\n1. **Consistent sleep schedule** - Going to bed and waking up at the same time every day. This works because it strengthens your circadian rhythm (body clock). Your body's internal clock regulates hormones like melatonin, and consistency trains it to be more predictable.\n\n2. **Limit blue light/screens before bed** - Screens emit blue light which suppresses melatonin production. This delays sleepiness. Turning off screens 30-60 min before bed helps.\n\n3. **Keep bedrooms cool, dark, and quiet** - A cool room (around 65°F/18°C) helps lower core body temperature, which signals sleepiness. Darkness promotes melatonin.\n\n4. **Avoid caffeine late in the day** - Caffeine has a half-life of several hours and blocks adenosine receptors.\n\n5. **Limit naps or keep them short** - Long naps can interfere with nighttime sleep",
+      "tokens": 250,
+      "elapsed": 4.95,
+      "tps": 50.53
+    }
+  ]
+}

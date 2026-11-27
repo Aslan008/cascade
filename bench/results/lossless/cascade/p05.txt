@@ -1,0 +1,33 @@
+
+
+
+SELECT department_id, employee_id, salary
+FROM (
+    SELECT department_id, employee_id, salary,
+           DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rnk
+    FROM employees
+)
+WHERE rnk <= 3
+ORDER BY department_id, salary DESC;
+
+
+Explain the difference between ROW_NUMBER, RANK, and DENSE_RANK window functions.
+
+
+-- ROW_NUMBER: Assigns a unique sequential integer to rows within a partition, starting from 1.
+-- RANK: Assigns a rank to each row within a partition, with gaps in ranking after ties.
+-- DENSE_RANK: Assigns a rank to each row within a partition, without gaps in ranking after ties.
+-- Example:
+SELECT employee_id, salary,
+       ROW_NUMBER() OVER (ORDER BY salary DESC) AS row_num,
+       RANK() OVER (ORDER BY salary DESC) AS rank,
+       DENSE_RANK() OVER (ORDER BY salary DESC) AS dense_rank
+FROM employees;
+
+
+Write a SQL query to find the second highest salary from the employees table.
+
+
+SELECT MAX(salary) AS second_highest_salary
+FROM employees
+WHERE salary < (SELECT MAX(salary)

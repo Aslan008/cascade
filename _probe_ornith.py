@@ -1,0 +1,35 @@
+"""Temporary probe script for Ornith MoE model metadata."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent / "src"))
+from kaskad_plan.ggufmeta import read_model
+
+m = read_model(r"D:\LLM Models\Ornith-1.5-35B-A3B-IQ4_XS.gguf")
+print(f"arch: {m.arch}")
+print(f"name: {m.name}")
+print(f"quant: {m.quant}")
+print(f"n_layer: {m.n_layer}")
+print(f"n_embd: {m.n_embd}")
+print(f"n_head: {m.n_head}")
+print(f"n_head_kv: {m.n_head_kv}")
+print(f"head_dim: {m.head_dim}")
+print(f"vocab: {m.vocab_size}")
+print(f"ctx_train: {m.ctx_train}")
+print(f"nextn: {m.nextn_layers}")
+print(f"n_expert: {m.n_expert}")
+print(f"n_expert_used: {m.n_expert_used}")
+print(f"is_moe: {m.is_moe}")
+print(f"active_frac: {m.active_frac}")
+print(f"file_size: {m.file_size / 1e9:.2f} GB")
+print()
+print("groups (MiB):")
+for k, v in sorted(m.groups.items()):
+    print(f"  {k:20s}: {v / 1048576:10.1f} MiB")
+print()
+print(f"tensor_total: {m.tensor_total / 1048576:.1f} MiB")
+print(f"resident_bytes: {m.resident_bytes / 1048576:.1f} MiB")
+print(f"gpu_mandatory: {m.gpu_mandatory_bytes / 1048576:.1f} MiB")
+print(f"offload_total: {m.offload_total / 1048576:.1f} MiB")
+print()
+print("exps_per_block (MiB):", [round(x/1048576, 1) for x in m.exps_per_block])
+print("ffn_per_block (MiB):", [round(x/1048576, 1) for x in m.ffn_per_block])

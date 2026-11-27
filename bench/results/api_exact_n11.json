@@ -1,0 +1,29 @@
+﻿[
+    {
+        "tag":  "exact_n11",
+        "run":  1,
+        "tps":  9.182333634855823,
+        "draft_n":  205,
+        "draft_n_accepted":  152,
+        "predicted_n":  256,
+        "predicted_ms":  27879.623
+    },
+    {
+        "tag":  "exact_n11",
+        "run":  2,
+        "tps":  8.99672178435638,
+        "draft_n":  205,
+        "draft_n_accepted":  151,
+        "predicted_n":  256,
+        "predicted_ms":  28454.809
+    },
+    {
+        "tag":  "exact_n11",
+        "run":  3,
+        "tps":  8.952418733719536,
+        "draft_n":  205,
+        "draft_n_accepted":  151,
+        "predicted_n":  256,
+        "predicted_ms":  28595.624
+    }
+]

@@ -1,0 +1,26 @@
+
+
+<think>
+Here's a thinking process:
+
+1.  **Understand User Request:**
+   - User wants a `docker-compose.yml` file for a Flask web application with a PostgreSQL database.
+   - Language: Russian
+   - Key components: Flask app, PostgreSQL database, Docker Compose configuration.
+
+2.  **Identify Key Components of Docker Compose for this setup:**
+   - Services: `web` (Flask app), `db` (PostgreSQL)
+   - Networks: Usually default bridge network is fine, but can specify one for clarity.
+   - Volumes: For PostgreSQL data persistence.
+   - Environment variables: For database connection (DB_HOST, DB_USER, DB_PASSWORD, DB_NAME, etc.)
+   - Ports: Map Flask app port (usually 5000) to host.
+   - Dependencies: `web` should depend on `db` (`depends_on`).
+   - Healthcheck (optional but recommended): For PostgreSQL to ensure it's ready before Flask starts.
+
+3.  **Draft the Docker Compose File (Mental Refinement):**
+   ```yaml
+   version: '3.8'
+
+   services:
+     db:
+       image:

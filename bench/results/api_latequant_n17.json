@@ -1,0 +1,29 @@
+﻿[
+    {
+        "tag":  "latequant_n17",
+        "run":  1,
+        "tps":  11.091173475181353,
+        "draft_n":  202,
+        "draft_n_accepted":  153,
+        "predicted_n":  256,
+        "predicted_ms":  23081.417
+    },
+    {
+        "tag":  "latequant_n17",
+        "run":  2,
+        "tps":  10.649208620284787,
+        "draft_n":  206,
+        "draft_n_accepted":  151,
+        "predicted_n":  256,
+        "predicted_ms":  24039.345
+    },
+    {
+        "tag":  "latequant_n17",
+        "run":  3,
+        "tps":  10.334236664030898,
+        "draft_n":  206,
+        "draft_n_accepted":  151,
+        "predicted_n":  256,
+        "predicted_ms":  24772.028
+    }
+]

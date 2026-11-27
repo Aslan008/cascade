@@ -1,0 +1,29 @@
+{
+  "benchmark_timestamp": "2026-11-10T23:44:00+05:00",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU (8187 MiB VRAM)",
+    "cpu": "Intel Core i7-13650HX (16 threads)",
+    "ram": "24GB DDR5-5600"
+  },
+  "original_model": {
+    "path": "D:\\LLM Models\\Qwen3.5-0.8B.Q4_K_M.gguf",
+    "size_mib": 492.61,
+    "params_m": 752.39,
+    "vocab_size": 248320,
+    "tg128_gpu_tps": 269.32,
+    "tg128_cpu_tps": 62.58,
+    "pp128_gpu_tps": 7388.94
+  },
+  "sliced_core32k_model": {
+    "path": "D:\\LLM Models\\Qwen3.5-0.8B-Core32k.Q4_K_M.gguf",
+    "size_mib": 319.94,
+    "params_m": 531.67,
+    "vocab_size": 32768,
+    "tg128_gpu_tps": 342.67,
+    "tg128_cpu_tps": 62.70,
+    "pp128_gpu_tps": 7435.12,
+    "delta_tps_gpu": "+73.35 t/s (+27.2%)",
+    "memory_saved_mib": "-172.67 MiB (-35.1%)",
+    "params_eliminated_m": "-220.72 M (-29.3%)"
+  }
+}
